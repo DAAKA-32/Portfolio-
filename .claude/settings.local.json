@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm install:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npx next dev -p 3003)",
+      "Bash(taskkill:*)",
+      "Bash(del \"c:\\Users\\emili\\OneDrive\\Documents\\M1001\\Code\\Sponsors\\.next\\dev\\lock\")",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(curl:*)",
+      "Bash(jq:*)",
+      "Bash(ren:*)",
+      "Bash(npm run build:*)",
+      "Bash(powershell -Command \"Get-ChildItem -Recurse -File | Measure-Object -Property Length -Sum | Select-Object @{Name=''Total_MB'';Expression={[math]::Round($_Sum/1MB,2)}}\")",
+      "Bash(powershell -Command:*)",
+      "Bash(forfiles /P c:UsersemiliOneDriveDocumentsM1001CodeSponsorspublic /S /C 'cmd /c echo @fsize @relpath')",
+      "Bash(ls:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git remote add:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -1,0 +1,14 @@
+# Robots.txt pour emilien-nepveu.fr
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://emilien-nepveu.fr/sitemap.xml
+
+# Bloquer les pages d'API
+Disallow: /api/
+
+# Bloquer les fichiers de configuration
+Disallow: /*.json$
+Disallow: /*.xml$

@@ -18,7 +18,7 @@ const TikTokIcon = ({ size = 16 }: { size?: number }) => (
 
 const SITE = "portfolio4sponsors.vercel.app";
 
-/* ---------- Données (source de vérité : dossier partenaire) ---------- */
+/* ---------------- Données (source de vérité : dossier partenaire) --------------- */
 const fiche = [
   { k: "Âge", v: "18 ans" },
   { k: "Taille", v: "1,75 m" },
@@ -28,53 +28,58 @@ const fiche = [
 
 const disciplines = ["Trail", "Ultra-Trail", "Alpinisme", "Ski de randonnée", "Freeride"];
 
+const audience = [
+  { chiffre: "170 000", label: "j'aime cumulés", src: "TikTok @m1001__" },
+  { chiffre: "1 M+", label: "vues générées", src: "TikTok @m1001__" },
+  { chiffre: "↗", label: "en pleine expansion", src: "YouTube @E_milien" },
+];
+
+const mosaique = [
+  { src: "/images/glacier-portrait.jpg", cls: "col-span-1 row-span-2", alt: "Sur le glacier" },
+  { src: "/images/trail-70km.jpg", cls: "col-span-2 row-span-1", alt: "En course" },
+  { src: "/images/dome-ecrins.jpg", cls: "col-span-1 row-span-1", alt: "Dôme des Écrins" },
+  { src: "/images/disciplines/ski-rando/ski-rando-sommet-01.jpg", cls: "col-span-1 row-span-1", alt: "Ski de randonnée" },
+  { src: "/images/mountain-selfie.jpg", cls: "col-span-1 row-span-1", alt: "En montagne" },
+  { src: "/images/disciplines/randonnee/randonnee-alpes-03.jpg", cls: "col-span-2 row-span-1", alt: "Alpes" },
+  { src: "/images/hero-ski.jpg", cls: "col-span-1 row-span-1", alt: "Hiver" },
+  { src: "/images/disciplines/randonnee/randonnee-sommet-01.jpg", cls: "col-span-1 row-span-1", alt: "Sommet" },
+  { src: "/images/hero-rando.jpg", cls: "col-span-1 row-span-1", alt: "Randonnée d'altitude" },
+];
+
 const palmares = [
   {
     an: "2024",
-    titre: "Le Puy-en-Velay → Firminy",
     cat: "Ultra-Trail — premier ultra",
+    titre: "Le Puy-en-Velay → Firminy",
     stats: ["70 km", "3 500 m D+", "−11 °C"],
-    desc: "Un premier ultra à travers les paysages volcaniques de Haute-Loire. Un défi mental autant que physique.",
+    desc: "Un premier ultra à travers les paysages volcaniques de Haute-Loire. Un défi mental autant que physique — celui qui a forgé ma détermination.",
   },
   {
     an: "2025",
-    titre: "Dôme des Écrins",
     cat: "Alpinisme — haute montagne",
+    titre: "Dôme des Écrins",
     stats: ["4 015 m", "2 jours", "Écrins"],
-    desc: "Course glaciaire en cordée. Préparation, lecture des conditions et humilité face à la montagne.",
+    desc: "À 4 015 m, la communion entre l'homme et la montagne. Une expédition en cordée qui demande préparation, humilité et détermination.",
   },
 ];
 
 const objectifs = [
-  {
-    an: "2027",
-    titre: "Ascension du Mont-Blanc",
-    desc: "Le toit de l'Europe — 4 808 m, l'aboutissement de plusieurs années de préparation.",
-  },
-  {
-    an: "2027",
-    titre: "Traversée de la France en courant",
-    desc: "Relier la France à pied, d'un bout à l'autre. Un défi d'endurance absolu.",
-  },
-];
-
-const volume = [
-  { v: "1 304 km", k: "Distance cumulée" },
-  { v: "32 231 m", k: "Dénivelé positif" },
-  { v: "95", k: "Sorties enregistrées" },
-  { v: "543 h", k: "Temps d'effort" },
-];
-
-const audience = [
-  { res: "TikTok", handle: "@m1001__", chiffre: "170 000", label: "j'aime cumulés" },
-  { res: "TikTok", handle: "@m1001__", chiffre: "1 M+", label: "vues générées" },
-  { res: "YouTube", handle: "@E_milien", chiffre: "↗", label: "en pleine expansion" },
+  { an: "2027", titre: "Ascension du Mont-Blanc", desc: "Le toit de l'Europe — 4 808 m, l'aboutissement de plusieurs années de préparation." },
+  { an: "2027", titre: "Traversée de la France en courant", desc: "Relier la France à pied, d'un bout à l'autre. Un défi d'endurance absolu." },
 ];
 
 const apports = [
   ["Visibilité", "Votre logo sur mon matériel, mes réseaux et ce dossier — en course comme à l'entraînement."],
   ["Contenu", "Photos et vidéos terrain en montagne et sur les trails, réutilisables pour votre communication."],
   ["Croissance", "Je progresse, vous gagnez en visibilité. Des objectifs ambitieux qui racontent une histoire."],
+];
+
+const concret = [
+  "Contenu authentique en conditions réelles — photos & vidéos",
+  "Visibilité régulière sur les réseaux et en course",
+  "Retours produits détaillés pour améliorer vos gammes",
+  "Présence lors d'événements avec votre matériel",
+  "Mise en avant sur mon site et mes plateformes",
 ];
 
 const formats = [
@@ -85,18 +90,37 @@ const formats = [
 
 const valeurs = ["Authenticité", "Progression", "Respect de la nature", "Résilience", "Partage"];
 
-/* ---------- Petits composants ---------- */
-function H2({ children }: { children: React.ReactNode }) {
+/* ------------------------------ Composants ------------------------------ */
+function Section({ n, titre, children }: { n: string; titre: string; children: React.ReactNode }) {
   return (
-    <h2 className="font-display text-[13px] tracking-[0.14em] uppercase text-[#17150F] mb-2 pb-1 border-b-2 border-[#FFC93E]">
+    <section className="mb-[14px]">
+      <div className="flex items-baseline gap-2 mb-2 pb-1 border-b-2 border-[#FFC93E]">
+        <span className="font-display text-[11px] text-[#FFC93E] leading-none">{n}</span>
+        <h2 className="font-display text-[12.5px] tracking-[0.16em] uppercase text-[#17150F] leading-none">
+          {titre}
+        </h2>
+      </div>
       {children}
-    </h2>
+    </section>
+  );
+}
+
+function PageFooter({ n }: { n: number }) {
+  return (
+    <div className="flex items-center justify-between border-t border-[#E5E0D6] pt-2 mt-auto">
+      <span className="font-display text-[8px] tracking-[0.18em] uppercase text-[#8F8A80]">
+        Emilien Nepveu — Dossier partenaire 2026
+      </span>
+      <span className="font-display text-[8px] tracking-[0.18em] uppercase text-[#8F8A80]">
+        {String(n).padStart(2, "0")} / 03
+      </span>
+    </div>
   );
 }
 
 export default function KitPressePDF() {
   useEffect(() => {
-    const timer = setTimeout(() => window.print(), 1200);
+    const timer = setTimeout(() => window.print(), 1400);
     return () => clearTimeout(timer);
   }, []);
 
@@ -106,326 +130,369 @@ export default function KitPressePDF() {
         @media print {
           @page {
             size: A4;
-            margin: 11mm;
+            margin: 0;
           }
           body {
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
           }
-          .page-break {
-            break-before: page;
-            page-break-before: always;
+          .sheet {
+            break-after: page;
+            page-break-after: always;
+          }
+          .sheet:last-child {
+            break-after: auto;
+            page-break-after: auto;
           }
         }
         body {
-          background: white !important;
+          background: #e9e6e0 !important;
+        }
+        .sheet {
+          width: 210mm;
+          min-height: 297mm;
+          background: #fff;
+          margin: 0 auto 10mm;
+          padding: 12mm 13mm 10mm;
+          display: flex;
+          flex-direction: column;
+        }
+        @media print {
+          .sheet {
+            margin: 0;
+            box-shadow: none;
+          }
         }
       `}</style>
 
-      <main className="bg-white text-[#17150F] p-6 max-w-[860px] mx-auto print:p-0 print:max-w-none">
-        {/* ================= EN-TÊTE ================= */}
-        <header className="flex items-stretch justify-between gap-5 border-b-4 border-[#FFC93E] pb-4 mb-4">
-          <div className="flex items-center gap-5">
-            <div className="relative w-[104px] h-[104px] rounded-lg overflow-hidden border-2 border-[#FFC93E] flex-shrink-0">
-              <Image src="/images/profile.jpg" alt="Émilien Nepveu" fill className="object-cover" />
+      {/* ============================ PAGE 1 ============================ */}
+      <main className="sheet text-[#17150F] shadow-lg">
+        {/* Couverture */}
+        <div className="relative h-[290px] rounded-lg overflow-hidden mb-4">
+          <Image src="/images/hero-mountain.jpg" alt="Montagne" fill className="object-cover" priority />
+          {/* Voile global + dégradés : garantit la lisibilité sur la neige claire */}
+          <div className="absolute inset-0 bg-[#17150F]/45" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#17150F] via-[#17150F]/35 to-[#17150F]/70" />
+          <div className="absolute inset-0 p-5 flex flex-col justify-between">
+            <div className="flex items-start justify-between">
+              <span className="font-display text-[9px] tracking-[0.26em] uppercase text-[#FFC93E]">
+                Dossier partenaire — 2026
+              </span>
+              <span className="font-display text-[9px] tracking-[0.2em] uppercase text-white/85">
+                Athlète Trail &amp; Ultra-Trail
+              </span>
             </div>
             <div>
-              <p className="font-display text-[10px] tracking-[0.24em] uppercase text-[#8F8A80]">
-                Athlète Trail &amp; Ultra-Trail
-              </p>
-              <h1 className="font-display text-[40px] leading-[0.92] mt-1">
+              <h1 className="font-display text-[58px] leading-[0.88] text-white">
                 EMILIEN <span className="text-[#FFC93E]">NEPVEU</span>
               </h1>
-              <p className="text-[13px] italic text-[#4F4A42] mt-1.5">
+              <p className="text-[13px] italic text-white mt-2">
                 «&nbsp;Là où d&apos;autres s&apos;arrêtent, je continue.&nbsp;»
               </p>
-            </div>
-          </div>
-
-          <div className="text-right text-[10.5px] text-[#4F4A42] flex flex-col justify-between py-0.5">
-            <p className="font-display tracking-[0.14em] uppercase text-[#8F8A80]">
-              Dossier athlète — 2026
-            </p>
-            <div className="space-y-0.5">
-              <p className="flex items-center justify-end gap-1.5">
-                <Mail size={11} className="text-[#FFC93E]" /> emilien.nepveu@gmail.com
-              </p>
-              <p className="flex items-center justify-end gap-1.5">
-                <Globe size={11} className="text-[#FFC93E]" /> {SITE}
-              </p>
-              <p className="flex items-center justify-end gap-1.5">
-                <MapPin size={11} className="text-[#FFC93E]" /> Saint-Étienne, France
-              </p>
-              <p className="flex items-center justify-end gap-1.5">
-                <Clock size={11} className="text-[#FFC93E]" /> Réponse sous 24 h
+              <p className="text-[10.5px] text-[#C7C0B2] mt-2 max-w-[80%] leading-relaxed">
+                18 ans, forgé par les montagnes et la discipline. Je transforme chaque défi en contenu
+                authentique pour les marques outdoor.
               </p>
             </div>
           </div>
-        </header>
+        </div>
 
-        {/* ================= FICHE + DISCIPLINES ================= */}
-        <section className="grid grid-cols-4 gap-2 mb-4">
-          {fiche.map((f) => (
-            <div key={f.k} className="border border-[#E5E0D6] rounded-md px-3 py-2">
-              <p className="font-display text-[9px] tracking-[0.16em] uppercase text-[#8F8A80]">{f.k}</p>
-              <p className="font-display text-[19px] leading-tight">{f.v}</p>
-            </div>
-          ))}
-        </section>
+        {/* Bandeau contact */}
+        <div className="grid grid-cols-4 gap-0 border border-[#E5E0D6] rounded-md overflow-hidden mb-4">
+          {[
+            [Mail, "Email", "emilien.nepveu@gmail.com"],
+            [Globe, "Site", SITE],
+            [MapPin, "Base", "Saint-Étienne, France"],
+            [Clock, "Réponse", "Sous 24 h"],
+          ].map(([Icon, k, v], i) => {
+            const I = Icon as typeof Mail;
+            return (
+              <div key={k as string} className={`px-3 py-2 ${i < 3 ? "border-r border-[#E5E0D6]" : ""}`}>
+                <p className="font-display text-[8px] tracking-[0.16em] uppercase text-[#8F8A80] flex items-center gap-1">
+                  <I size={9} className="text-[#FFC93E]" /> {k as string}
+                </p>
+                <p className="text-[10px] mt-0.5 break-words leading-tight">{v as string}</p>
+              </div>
+            );
+          })}
+        </div>
 
-        <section className="mb-4">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-display text-[9px] tracking-[0.16em] uppercase text-[#8F8A80] mr-1">
-              Disciplines
-            </span>
+        {/* L'audience en premier : c'est la question n°1 d'une marque */}
+        <Section n="01" titre="L'audience en un coup d'œil">
+          <div className="grid grid-cols-3 gap-2.5">
+            {audience.map((a, i) => (
+              <div key={i} className="bg-[#17150F] rounded-md px-3.5 py-3">
+                <p className="font-display text-[32px] leading-none text-[#FFC93E]">{a.chiffre}</p>
+                <p className="text-[10.5px] text-white mt-1.5">{a.label}</p>
+                <p className="font-display text-[8px] tracking-[0.14em] uppercase text-[#8F8A80] mt-0.5">
+                  {a.src}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-[10px] text-[#4F4A42] mt-2">
+            Une audience réelle et active qui suit chaque défi — un terrain idéal pour donner de la
+            visibilité à votre marque, et une communauté avec laquelle nous pouvons construire ensemble.
+          </p>
+        </Section>
+
+        {/* Profil */}
+        <Section n="02" titre="Le profil">
+          <div className="grid grid-cols-4 gap-2 mb-2.5">
+            {fiche.map((f) => (
+              <div key={f.k} className="border border-[#E5E0D6] rounded-md px-3 py-2">
+                <p className="font-display text-[8px] tracking-[0.16em] uppercase text-[#8F8A80]">{f.k}</p>
+                <p className="font-display text-[19px] leading-tight">{f.v}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
             {disciplines.map((d, i) => (
               <span
                 key={d}
-                className={`px-2 py-0.5 rounded text-[10.5px] font-medium ${
+                className={`px-2 py-0.5 rounded text-[10px] font-medium ${
                   i < 3 ? "bg-[#FFC93E] text-[#17150F]" : "bg-[#F2EFE8] text-[#4F4A42]"
                 }`}
               >
                 {d}
               </span>
             ))}
-            <span className="text-[10.5px] text-[#8F8A80] ml-1">
-              · Terrain de jeu : Alpes &amp; Massif Central
-            </span>
+            <span className="text-[10px] text-[#8F8A80]">· Alpes &amp; Massif Central</span>
           </div>
-        </section>
 
-        {/* ================= PROFIL ================= */}
-        <section className="mb-4">
-          <H2>Profil</H2>
-          <p className="text-[11.5px] leading-relaxed text-[#3A352E]">
+          <p className="text-[11px] leading-relaxed text-[#3A352E]">
             J&apos;ai grandi loin de tout. Loin des villes, loin du bruit, loin de la facilité. Là-bas, on
             apprend vite une chose : pour aller quelque part, on y va par ses propres moyens. Les miens,
             c&apos;étaient mes jambes. La course n&apos;a jamais été un choix, mais une nécessité — et cette
             nécessité est devenue ma force. Aujourd&apos;hui, je transforme chaque défi en contenu
-            authentique pour les marques outdoor. <span className="font-semibold">La discipline bat la motivation.</span>
+            authentique pour les marques outdoor.
           </p>
-        </section>
+          <p className="font-display text-[13px] text-[#2E5555] mt-2">
+            « La discipline bat la motivation. »
+          </p>
+        </Section>
 
-        {/* ================= PALMARÈS ================= */}
-        <section className="mb-4">
-          <H2>Palmarès &amp; expériences</H2>
+        {/* Différenciation : la question implicite « pourquoi lui ? » */}
+        <Section n="03" titre="Pourquoi moi">
+          <div className="grid grid-cols-3 gap-2 mb-2.5">
+            {[
+              ["Jeune, déjà aguerri", "18 ans et déjà rompu aux conditions extrêmes : −11 °C sur mon premier ultra, 4 015 m en cordée."],
+              ["Une audience déjà là", "170 000 j'aime et plus d'un million de vues : la visibilité existe avant même le partenariat."],
+              ["Place de fondateur", "Aucun partenaire titre à ce jour. La première marque construit toute l'histoire avec moi."],
+            ].map(([t, d]) => (
+              <div key={t} className="border-l-2 border-[#FFC93E] pl-2.5">
+                <p className="font-display text-[13px] leading-tight">{t}</p>
+                <p className="text-[10px] text-[#4F4A42] mt-1 leading-relaxed">{d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-4 gap-2">
+            {[
+              ["1 304 km", "Distance cumulée"],
+              ["32 231 m", "Dénivelé positif"],
+              ["95", "Sorties enregistrées"],
+              ["543 h", "Temps d'effort"],
+            ].map(([v, k]) => (
+              <div key={k} className="bg-[#F7F5F0] border border-[#E5E0D6] rounded-md py-2 text-center">
+                <p className="font-display text-[19px] leading-none">{v}</p>
+                <p className="text-[9px] text-[#8F8A80] mt-1">{k}</p>
+              </div>
+            ))}
+          </div>
+          <p className="font-display text-[8px] tracking-[0.14em] uppercase text-[#8F8A80] mt-1.5">
+            Cumul enregistré sur Strava
+          </p>
+        </Section>
+
+        <PageFooter n={1} />
+      </main>
+
+      {/* ============================ PAGE 2 ============================ */}
+      <main className="sheet text-[#17150F] shadow-lg">
+        <Section n="04" titre="Ce que je produis">
+          <p className="text-[10.5px] text-[#4F4A42] mb-2.5">
+            Photos et vidéos tournées en conditions réelles — en course, en cordée, à la peau de phoque.
+            C&apos;est ce matériau que vous récupérez, réutilisable pour votre communication.
+          </p>
+          <div className="grid grid-cols-4 grid-flow-row-dense auto-rows-[150px] gap-1.5">
+            {mosaique.map((m) => (
+              <div key={m.src} className={`relative ${m.cls} rounded-md overflow-hidden`}>
+                <Image src={m.src} alt={m.alt} fill className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section n="05" titre="Palmarès &amp; expériences">
           <div className="space-y-2">
             {palmares.map((p) => (
               <div key={p.titre} className="flex gap-3 border border-[#E5E0D6] rounded-md p-2.5">
-                <div className="font-display text-[17px] text-[#2E5555] w-[42px] flex-shrink-0">{p.an}</div>
+                <div className="font-display text-[17px] text-[#2E5555] w-[40px] flex-shrink-0">{p.an}</div>
                 <div className="flex-1">
-                  <p className="font-display text-[9px] tracking-[0.16em] uppercase text-[#FFC93E]">{p.cat}</p>
+                  <p className="font-display text-[8.5px] tracking-[0.16em] uppercase text-[#FFC93E]">{p.cat}</p>
                   <p className="font-display text-[16px] leading-tight">{p.titre}</p>
-                  <p className="text-[10.5px] text-[#4F4A42] mt-0.5">{p.desc}</p>
+                  <p className="text-[10px] text-[#4F4A42] mt-0.5 leading-relaxed">{p.desc}</p>
                 </div>
-                <div className="flex flex-col justify-center gap-0.5 flex-shrink-0">
+                <div className="flex flex-col justify-center gap-0.5 flex-shrink-0 pl-2">
                   {p.stats.map((s) => (
-                    <span
-                      key={s}
-                      className="font-display text-[12px] text-right leading-tight text-[#17150F]"
-                    >
-                      {s}
-                    </span>
+                    <span key={s} className="font-display text-[12.5px] text-right leading-tight">{s}</span>
                   ))}
                 </div>
               </div>
             ))}
           </div>
-        </section>
+        </Section>
 
-        {/* ================= OBJECTIFS ================= */}
-        <section className="mb-4">
-          <H2>Objectifs</H2>
+        <Section n="06" titre="Prochains défis">
           <div className="grid grid-cols-2 gap-2">
             {objectifs.map((o) => (
               <div key={o.titre} className="border border-[#E5E0D6] rounded-md p-2.5">
                 <div className="flex items-baseline gap-2">
                   <span className="font-display text-[17px] text-[#2E5555]">{o.an}</span>
-                  <span className="px-1.5 py-0.5 border border-[#FFC93E] text-[#8a6a12] rounded text-[8.5px] font-display tracking-[0.12em] uppercase">
+                  <span className="px-1.5 py-0.5 border border-[#FFC93E] text-[#8a6a12] rounded text-[8px] font-display tracking-[0.12em] uppercase">
                     En préparation
                   </span>
                 </div>
                 <p className="font-display text-[15px] leading-tight mt-1">{o.titre}</p>
-                <p className="text-[10.5px] text-[#4F4A42] mt-0.5">{o.desc}</p>
+                <p className="text-[10px] text-[#4F4A42] mt-0.5 leading-relaxed">{o.desc}</p>
               </div>
             ))}
           </div>
-        </section>
+          <p className="text-[10px] text-[#4F4A42] mt-2">
+            Ces objectifs structurent les prochaines saisons : chacun est une histoire à raconter, du
+            départ à l&apos;arrivée, avec les marques qui m&apos;accompagnent.
+          </p>
+        </Section>
 
-        {/* ================= VOLUME ================= */}
-        <section>
-          <H2>Volume d&apos;entraînement (cumul Strava)</H2>
-          <div className="grid grid-cols-4 gap-2">
-            {volume.map((s) => (
-              <div key={s.k} className="bg-[#F7F5F0] border border-[#E5E0D6] rounded-md py-2 text-center">
-                <p className="font-display text-[20px] leading-none text-[#17150F]">{s.v}</p>
-                <p className="text-[9.5px] text-[#8F8A80] mt-1">{s.k}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <PageFooter n={2} />
+      </main>
 
-        {/* ================= AUDIENCE ================= */}
-        <section className="mt-4">
-          <H2>Audience &amp; communauté</H2>
-          <p className="text-[11px] text-[#4F4A42] mb-2">
-            Au-delà des exploits, une audience réelle et active qui suit chaque défi — un terrain idéal
-            pour donner de la visibilité à votre marque.
+      {/* ============================ PAGE 3 ============================ */}
+      <main className="sheet text-[#17150F] shadow-lg">
+        <Section n="07" titre="Ce que j'apporte">
+          <p className="text-[10.5px] text-[#4F4A42] mb-2.5">
+            Les marques outdoor cherchent plus que de la visibilité : un athlète capable de créer du contenu
+            concret, de tester le matériel en conditions réelles et de raconter une histoire authentique.
           </p>
           <div className="grid grid-cols-3 gap-2">
-            {audience.map((a, i) => (
-              <div key={i} className="border-t-2 border-[#FFC93E] bg-[#F7F5F0] px-3 py-2.5">
-                <p className="font-display text-[9px] tracking-[0.16em] uppercase text-[#8F8A80]">
-                  {a.res}
+            {apports.map(([t, d], i) => (
+              <div key={t} className="border-t-2 border-[#FFC93E] bg-[#F7F5F0] p-2.5">
+                <p className="font-display text-[15px] text-[#FFC93E] leading-none">
+                  {String(i + 1).padStart(2, "0")}
                 </p>
-                <p className="font-display text-[26px] leading-none mt-1">{a.chiffre}</p>
-                <p className="text-[10px] text-[#4F4A42] mt-0.5">
-                  {a.label} <span className="text-[#8F8A80]">· {a.handle}</span>
-                </p>
+                <p className="font-display text-[14px] mt-1">{t}</p>
+                <p className="text-[10px] text-[#4F4A42] mt-1 leading-relaxed">{d}</p>
               </div>
             ))}
           </div>
-        </section>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-1 mt-2.5">
+            {concret.map((x) => (
+              <li key={x} className="flex items-start gap-2 text-[10px] text-[#3A352E]">
+                <span className="w-3 h-[2px] bg-[#FFC93E] mt-[6px] flex-shrink-0" />
+                {x}
+              </li>
+            ))}
+          </ul>
+        </Section>
 
-        {/* ======================= PAGE 2 ======================= */}
-        <div className="page-break pt-6 print:pt-0">
-          {/* CE QUE J'APPORTE */}
-          <section className="mb-4">
-            <H2>Ce que j&apos;apporte</H2>
-            <div className="grid grid-cols-3 gap-2">
-              {apports.map(([t, d], i) => (
-                <div key={t} className="border border-[#E5E0D6] rounded-md p-2.5">
-                  <p className="font-display text-[15px] text-[#FFC93E] leading-none">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <p className="font-display text-[14px] mt-1">{t}</p>
-                  <p className="text-[10.5px] text-[#4F4A42] mt-1 leading-relaxed">{d}</p>
-                </div>
-              ))}
-            </div>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-1 mt-2.5">
-              {[
-                "Contenu authentique en conditions réelles — photos & vidéos",
-                "Visibilité régulière sur les réseaux et en course",
-                "Retours produits détaillés pour améliorer vos gammes",
-                "Présence lors d'événements avec votre matériel",
-                "Mise en avant sur mon site et mes plateformes",
-              ].map((x) => (
-                <li key={x} className="flex items-start gap-2 text-[10.5px] text-[#3A352E]">
-                  <span className="w-3 h-[2px] bg-[#FFC93E] mt-[7px] flex-shrink-0" />
-                  {x}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* FORMATS */}
-          <section className="mb-4">
-            <H2>Formats de collaboration</H2>
-            <div className="grid grid-cols-3 gap-2">
-              {formats.map(([titre, items]) => (
-                <div key={titre} className="border border-[#E5E0D6] rounded-md p-2.5">
-                  <p className="font-display text-[14px] text-[#2E5555] mb-1.5">{titre}</p>
-                  <ul className="space-y-1">
-                    {items.map((it) => (
-                      <li key={it} className="flex items-start gap-1.5 text-[10.5px] text-[#4F4A42]">
-                        <span className="text-[#FFC93E]">›</span>
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <p className="text-[10px] text-[#8F8A80] mt-1.5">
-              Toutes mes collaborations sont flexibles, transparentes et adaptées à vos besoins.
-            </p>
-          </section>
-
-          {/* VALEURS + RÉSEAUX */}
-          <section className="grid grid-cols-2 gap-4 mb-4">
-            <div>
-              <H2>Mes valeurs</H2>
-              <div className="flex flex-wrap gap-1.5">
-                {valeurs.map((v, i) => (
-                  <span
-                    key={v}
-                    className={`px-2 py-0.5 rounded text-[10.5px] font-medium ${
-                      i === 0 ? "bg-[#FFC93E] text-[#17150F]" : "bg-[#F2EFE8] text-[#4F4A42]"
-                    }`}
-                  >
-                    {v}
-                  </span>
-                ))}
+        <Section n="08" titre="Formats de collaboration">
+          <div className="grid grid-cols-3 gap-2">
+            {formats.map(([titre, items]) => (
+              <div key={titre} className="border border-[#E5E0D6] rounded-md p-2.5">
+                <p className="font-display text-[14px] text-[#2E5555] mb-1.5">{titre}</p>
+                <ul className="space-y-1">
+                  {items.map((it) => (
+                    <li key={it} className="flex items-start gap-1.5 text-[10px] text-[#4F4A42] leading-relaxed">
+                      <span className="text-[#FFC93E]">›</span>
+                      {it}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-            <div>
-              <H2>Retrouvez-moi</H2>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-                <span className="flex items-center gap-1.5 text-[10.5px] text-[#3A352E]">
-                  <TikTokIcon size={12} /> @m1001__
-                </span>
-                <span className="flex items-center gap-1.5 text-[10.5px] text-[#3A352E]">
-                  <Youtube size={12} className="text-[#FF0000]" /> @E_milien
-                </span>
-                <span className="flex items-center gap-1.5 text-[10.5px] text-[#3A352E]">
-                  <Instagram size={12} className="text-[#E4405F]" /> @emilien_n_
-                </span>
-                <span className="flex items-center gap-1.5 text-[10.5px] text-[#3A352E]">
-                  <StravaIcon size={12} /> E. Nepveu
-                </span>
-                <span className="flex items-center gap-1.5 text-[10.5px] text-[#3A352E]">
-                  <Linkedin size={12} className="text-[#0A66C2]" /> E. Nepveu
-                </span>
-                <span className="flex items-center gap-1.5 text-[10.5px] text-[#3A352E]">
-                  <Globe size={12} className="text-[#FFC93E]" /> {SITE}
-                </span>
-              </div>
-            </div>
-          </section>
+            ))}
+          </div>
+          <p className="text-[9.5px] text-[#8F8A80] mt-1.5">
+            Toutes mes collaborations sont flexibles, transparentes et adaptées à vos besoins.
+          </p>
+        </Section>
 
-          {/* CTA */}
-          <footer className="bg-[#17150F] text-white rounded-lg p-4">
-            <p className="font-display text-[9px] tracking-[0.2em] uppercase text-[#FFC93E]">
-              On discute ?
-            </p>
-            <h2 className="font-display text-[22px] leading-tight mt-1">
+        <Section n="09" titre="Mes valeurs &amp; mes plateformes">
+          <div className="grid grid-cols-2 gap-5">
+            <div className="flex flex-wrap gap-1.5 content-start">
+              {valeurs.map((v, i) => (
+                <span
+                  key={v}
+                  className={`px-2 py-0.5 rounded text-[10px] font-medium ${
+                    i === 0 ? "bg-[#FFC93E] text-[#17150F]" : "bg-[#F2EFE8] text-[#4F4A42]"
+                  }`}
+                >
+                  {v}
+                </span>
+              ))}
+            </div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-1">
+              <span className="flex items-center gap-1.5 text-[10px]"><TikTokIcon size={11} /> @m1001__</span>
+              <span className="flex items-center gap-1.5 text-[10px]"><Youtube size={11} className="text-[#FF0000]" /> @E_milien</span>
+              <span className="flex items-center gap-1.5 text-[10px]"><Instagram size={11} className="text-[#E4405F]" /> @emilien_n_</span>
+              <span className="flex items-center gap-1.5 text-[10px]"><StravaIcon size={11} /> E. Nepveu</span>
+              <span className="flex items-center gap-1.5 text-[10px]"><Linkedin size={11} className="text-[#0A66C2]" /> E. Nepveu</span>
+            </div>
+          </div>
+        </Section>
+
+        {/* Bande visuelle de clôture */}
+        <div className="grid grid-cols-3 gap-1.5 mt-1 mb-2.5">
+          {[
+            "/images/disciplines/randonnee/randonnee-sommet-01.jpg",
+            "/images/mont-blanc.jpg",
+            "/images/disciplines/ski-rando/ski-rando-poudreuse-03.jpg",
+          ].map((src) => (
+            <div key={src} className="relative h-[132px] rounded-md overflow-hidden">
+              <Image src={src} alt="Terrain" fill className="object-cover" />
+            </div>
+          ))}
+        </div>
+
+        {/* CTA */}
+        <div className="relative rounded-lg overflow-hidden">
+          <div className="bg-[#17150F] p-5">
+            <p className="font-display text-[9px] tracking-[0.22em] uppercase text-[#FFC93E]">On discute ?</p>
+            <h2 className="font-display text-[26px] leading-tight text-white mt-1">
               Construisons quelque chose ensemble
             </h2>
-            <p className="text-[10.5px] text-[#C7C0B2] mt-1.5 max-w-[70%]">
+            <p className="text-[10.5px] text-[#C7C0B2] mt-2 max-w-[78%] leading-relaxed">
               Si nos valeurs se rencontrent, je serais ravi de bâtir une collaboration utile, durable et
               bénéfique pour votre marque. Ensemble, transformons chaque défi en inspiration.
             </p>
-            <div className="grid grid-cols-4 gap-3 mt-3 pt-3 border-t border-white/15">
+            <div className="grid grid-cols-4 gap-3 mt-3.5 pt-3 border-t border-white/15">
               {[
                 ["Email", "emilien.nepveu@gmail.com"],
                 ["Site", SITE],
-                ["Base", "Saint-Étienne, France"],
+                ["Base", "Saint-Étienne"],
                 ["Réponse", "Sous 24 h"],
               ].map(([k, v]) => (
                 <div key={k}>
-                  <p className="font-display text-[8.5px] tracking-[0.16em] uppercase text-[#FFC93E]">{k}</p>
-                  <p className="text-[10.5px] text-white mt-0.5 break-words">{v}</p>
+                  <p className="font-display text-[8px] tracking-[0.16em] uppercase text-[#FFC93E]">{k}</p>
+                  <p className="text-[10px] text-white mt-0.5 break-words leading-tight">{v}</p>
                 </div>
               ))}
             </div>
-          </footer>
-
-          <p className="text-center font-display text-[8.5px] tracking-[0.2em] uppercase text-[#8F8A80] mt-3">
-            Emilien Nepveu — Dossier de partenariat 2026
-          </p>
+          </div>
         </div>
 
-        {/* Bouton imprimer (masqué à l'impression) */}
-        <div className="fixed bottom-8 right-8 print:hidden">
-          <button
-            onClick={() => window.print()}
-            className="px-6 py-3 bg-[#FFC93E] text-[#17150F] font-semibold rounded-full shadow-lg hover:bg-[#FFD666] transition-colors"
-          >
-            Imprimer / Enregistrer en PDF
-          </button>
-        </div>
+        <PageFooter n={3} />
       </main>
+
+      {/* Bouton imprimer */}
+      <div className="fixed bottom-8 right-8 print:hidden">
+        <button
+          onClick={() => window.print()}
+          className="px-6 py-3 bg-[#FFC93E] text-[#17150F] font-semibold rounded-full shadow-lg hover:bg-[#FFD666] transition-colors"
+        >
+          Imprimer / Enregistrer en PDF
+        </button>
+      </div>
     </>
   );
 }

@@ -169,7 +169,7 @@ export default function KitPressePDF() {
       <main className="sheet text-[#17150F] shadow-lg">
         {/* Couverture */}
         <div className="relative h-[290px] rounded-lg overflow-hidden mb-4">
-          <Image src="/images/hero-mountain.jpg" alt="Montagne" fill className="object-cover" priority />
+          <Image src="/images/hero-mountain.jpg" alt="Montagne" fill sizes="760px" className="object-cover" priority />
           {/* Voile global + dégradés : garantit la lisibilité sur la neige claire */}
           <div className="absolute inset-0 bg-[#17150F]/45" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#17150F] via-[#17150F]/35 to-[#17150F]/70" />
@@ -318,7 +318,7 @@ export default function KitPressePDF() {
           <div className="grid grid-cols-4 grid-flow-row-dense auto-rows-[150px] gap-1.5">
             {mosaique.map((m) => (
               <div key={m.src} className={`relative ${m.cls} rounded-md overflow-hidden`}>
-                <Image src={m.src} alt={m.alt} fill className="object-cover" />
+                <Image src={m.src} alt={m.alt} fill sizes="260px" className="object-cover" />
               </div>
             ))}
           </div>
@@ -449,7 +449,7 @@ export default function KitPressePDF() {
             "/images/disciplines/ski-rando/ski-rando-poudreuse-03.jpg",
           ].map((src) => (
             <div key={src} className="relative h-[132px] rounded-md overflow-hidden">
-              <Image src={src} alt="Terrain" fill className="object-cover" />
+              <Image src={src} alt="Terrain" fill sizes="260px" className="object-cover" />
             </div>
           ))}
         </div>

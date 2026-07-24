@@ -2,18 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================================
+   DESIGN TOKENS — « Dossier Sponsoring Émilien » DA
+   Warm charcoal · premium gold · petrol teal · condensed poster type
+   ===================================================================== */
 :root {
-  /* Couleurs principales */
-  --background: #09090B;
-  --foreground: #FAFAFA;
+  /* Surfaces (warm near-black, exact PDF values) */
+  --background: #16140F;
+  --surface: #201F1B;
+  --surface-2: #2A2822;
+  --card: #201F1B;
+  --badge-bg: rgba(12, 11, 8, 0.5);
 
-  /* Couleurs spécifiques */
-  --accent: #D4541E;
-  --accent-hover: #E8652F;
+  /* Borders / dividers */
+  --border: rgba(245, 240, 230, 0.09);
+  --border-strong: rgba(245, 240, 230, 0.18);
+
+  /* Text ramp (warm) */
+  --foreground: #F5F2EA;
   --text-white: #FFFFFF;
-  --text-gray: #A1A1AA;
-  --status-green: #22C55E;
-  --badge-bg: rgba(0, 0, 0, 0.4);
+  --text-primary: #C7C0B2;
+  --text-secondary: #8F8A80;
+  --text-muted: #6A655C;
+  --text-gray: #B7B0A3; /* legacy alias, warmed */
+
+  /* Primary accent — premium gold */
+  --accent: #FFC93E;
+  --accent-hover: #FFD666;
+  --accent-strong: #F0B429;
+  --accent-ink: #17150F;
+  --accent-soft: rgba(255, 201, 62, 0.12);
+  --accent-border: rgba(255, 201, 62, 0.32);
+
+  /* Secondary accent — deep petrol teal */
+  --teal: #2E5555;
+  --teal-bright: #5E9B94;
+  --teal-soft: rgba(94, 155, 148, 0.12);
+
+  /* Semantic */
+  --success: #3FBE74;
+  --warning: #FFC93E;
+  --error: #E5533D;
+  --status-green: #FFC93E; /* live / available → on-brand gold pulse */
 
   /* Easings naturels premium */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -52,21 +82,71 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ===== TYPOGRAPHY - SPACE GROTESK & INTER ===== */
+/* ===== TYPOGRAPHY — ANTON (display) · OSWALD (condensed) · INTER (body) ===== */
 .font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display), "Oswald", Impact, sans-serif;
+  font-weight: 400; /* Anton is a single ultra-heavy weight */
+  font-synthesis: none; /* never fake-bold the poster face */
+  letter-spacing: -0.01em;
+}
+
+.font-condensed {
+  font-family: var(--font-condensed), system-ui, sans-serif;
 }
 
 .heading-display {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display), "Oswald", Impact, sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: clamp(3rem, 10vw, 6rem);
-  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Sporty oblique for the biggest poster headlines */
+.display-oblique {
+  display: inline-block;
+  transform: skewX(-7deg);
+}
+
+/* Eyebrow / kicker label — condensed uppercase with leading gold rule (PDF) */
+.eyebrow {
+  font-family: var(--font-condensed), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 1.6rem;
+  height: 2px;
+  background: var(--accent);
+  flex: 0 0 auto;
+}
+
+.eyebrow--plain::before {
+  display: none;
+}
+
+/* Condensed stat number (PDF stat blocks) */
+.stat-number {
+  font-family: var(--font-condensed), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-white);
+  line-height: 1;
 }
 
 .text-gradient-accent {
-  background: linear-gradient(135deg, #FF6B35 0%, #FF9F75 100%);
+  background: linear-gradient(120deg, #FFC93E 0%, #FFE29A 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -85,23 +165,25 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #18181B;
+  background: var(--surface);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272A;
+  background: #3A382F;
   border-radius: 4px;
   transition: background var(--duration-fast) var(--ease-out-quart);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3F3F46;
+  background: #4A473C;
 }
 
-/* ===== BUTTON STYLES - MICRO-ANIMATIONS ===== */
+/* ===== BUTTON STYLES — MICRO-ANIMATIONS ===== */
+/* Primary = solid premium gold with dark ink (PDF chip/CTA treatment) */
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-white font-semibold rounded-full;
+  @apply inline-flex items-center justify-center gap-2 px-8 py-4 font-semibold rounded-full;
   background-color: var(--accent);
+  color: var(--accent-ink);
   transition:
     transform var(--duration-normal) var(--ease-out-expo),
     background-color var(--duration-fast) var(--ease-out-quart),
@@ -114,7 +196,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, transparent 55%);
   opacity: 0;
   transition: opacity var(--duration-fast) var(--ease-out-quart);
 }
@@ -122,7 +204,7 @@ body {
 .btn-primary:hover {
   background-color: var(--accent-hover);
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 25px -5px rgba(212, 84, 30, 0.4);
+  box-shadow: 0 10px 30px -6px rgba(255, 201, 62, 0.45);
 }
 
 .btn-primary:hover::before {
@@ -135,8 +217,9 @@ body {
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent text-white font-semibold rounded-full;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  @apply inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent font-semibold rounded-full;
+  color: var(--text-white);
+  border: 1px solid var(--border-strong);
   transition:
     transform var(--duration-normal) var(--ease-out-expo),
     background-color var(--duration-fast) var(--ease-out-quart),
@@ -144,8 +227,8 @@ body {
 }
 
 .btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: var(--accent-border);
   transform: translateY(-2px);
 }
 
@@ -154,7 +237,7 @@ body {
   transition-duration: 100ms;
 }
 
-/* ===== LINK HOVER - UNDERLINE PROGRESSIF ===== */
+/* ===== LINK HOVER — UNDERLINE PROGRESSIF ===== */
 .link-underline {
   position: relative;
   text-decoration: none;
@@ -175,16 +258,35 @@ body {
   width: 100%;
 }
 
-/* ===== CARDS - LIFT EFFECT ===== */
+/* ===== CARDS — LIFT EFFECT ===== */
 .card-lift {
   transition:
     transform var(--duration-normal) var(--ease-out-expo),
-    box-shadow var(--duration-normal) var(--ease-out-quart);
+    box-shadow var(--duration-normal) var(--ease-out-quart),
+    border-color var(--duration-fast) var(--ease-out-quart);
 }
 
 .card-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 14px 44px -14px rgba(0, 0, 0, 0.6);
+}
+
+/* Chip / tag (PDF disciplines & valeurs) */
+.chip {
+  @apply inline-flex items-center rounded-md px-3 py-1.5;
+  font-family: var(--font-condensed), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.chip--active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
 }
 
 /* ===== SCROLL INDICATOR ===== */
@@ -201,19 +303,19 @@ body {
   animation: scroll-bounce 2s var(--ease-in-out-cubic) infinite;
 }
 
-/* ===== GLASS EFFECT - MODERN BLUR ===== */
+/* ===== GLASS EFFECT — MODERN BLUR ===== */
 .glass {
   @apply backdrop-blur-md;
   background: var(--badge-bg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
 }
 
 /* ===== STATUS BADGE ===== */
 .status-badge {
   @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm backdrop-blur-sm;
   background: var(--badge-bg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border);
   color: var(--foreground);
   transition:
     transform var(--duration-fast) var(--ease-out-expo),
@@ -222,7 +324,7 @@ body {
 
 .status-badge:hover {
   transform: scale(1.02);
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(12, 11, 8, 0.65);
 }
 
 .status-dot {
@@ -234,17 +336,21 @@ body {
 @keyframes pulse-glow {
   0%, 100% {
     opacity: 1;
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+    box-shadow: 0 0 0 0 rgba(255, 201, 62, 0.45);
   }
   50% {
     opacity: 0.8;
-    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 6px rgba(255, 201, 62, 0);
   }
 }
 
 /* ===== TEXT COLORS ===== */
 .text-accent {
   color: var(--accent);
+}
+
+.text-teal {
+  color: var(--teal-bright);
 }
 
 .text-gray-location {
@@ -295,9 +401,9 @@ body {
 .skeleton {
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.05) 25%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0.05) 75%
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.04) 75%
   );
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s var(--ease-in-out-cubic) infinite;
@@ -320,7 +426,7 @@ body {
   pointer-events: auto;
 }
 
-/* ===== ICON HOVER - OUTLINE TO FILLED ===== */
+/* ===== ICON HOVER — OUTLINE TO FILLED ===== */
 .icon-interactive {
   transition:
     transform var(--duration-fast) var(--ease-spring),
@@ -335,7 +441,7 @@ body {
   transform: scale(0.95);
 }
 
-/* ===== FOCUS STATES - ACCESSIBILITÉ ===== */
+/* ===== FOCUS STATES — ACCESSIBILITÉ ===== */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -344,8 +450,8 @@ body {
 
 /* ===== SELECTION ===== */
 ::selection {
-  background: rgba(212, 84, 30, 0.3);
-  color: white;
+  background: rgba(255, 201, 62, 0.30);
+  color: #FFFFFF;
 }
 
 /* ===== IMAGE REVEAL ===== */
@@ -365,14 +471,14 @@ body {
 /* ===== SOFT SHADOWS ===== */
 .shadow-soft {
   box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.1),
-    0 4px 8px rgba(0, 0, 0, 0.1);
+    0 2px 4px rgba(0, 0, 0, 0.18),
+    0 4px 8px rgba(0, 0, 0, 0.18);
 }
 
 .shadow-soft-lg {
   box-shadow:
-    0 4px 6px rgba(0, 0, 0, 0.1),
-    0 10px 20px rgba(0, 0, 0, 0.15);
+    0 4px 6px rgba(0, 0, 0, 0.2),
+    0 10px 20px rgba(0, 0, 0, 0.28);
 }
 
 /* ===== PAGE TRANSITIONS ===== */

@@ -1,51 +1,38 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ChevronDown, Instagram, Linkedin, Youtube } from "lucide-react";
+import { ChevronDown, Instagram, Youtube } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRef } from "react";
 import { easing } from "@/lib/animations";
+import { heroSocials } from "@/data/social";
 
-// Icône Strava personnalisée
 const StravaIcon = ({ size = 18, className = "" }: { size?: number; className?: string }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    className={className}
-  >
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
     <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169" />
   </svg>
 );
 
-const socialLinks = [
-  {
-    href: "https://www.instagram.com/emilien_n_/",
-    icon: Instagram,
-    label: "Instagram",
-    color: "#E4405F"
-  },
-  {
-    href: "https://www.linkedin.com/in/emilien-nepveu-58a38127a/",
-    icon: Linkedin,
-    label: "LinkedIn",
-    color: "#0A66C2"
-  },
-  {
-    href: "https://www.youtube.com/@Power_Growth_7",
-    icon: Youtube,
-    label: "YouTube",
-    color: "#FF0000"
-  },
-  {
-    href: "https://www.strava.com/athletes/125363692",
-    icon: StravaIcon,
-    label: "Strava",
-    color: "#FC4C02"
-  },
-];
+const TikTokIcon = ({ size = 18, className = "" }: { size?: number; className?: string }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V9.42a8.16 8.16 0 0 0 5 1.7l-.07-3.43Z" />
+  </svg>
+);
+
+const heroIcons: Record<string, typeof Instagram> = {
+  instagram: Instagram,
+  tiktok: TikTokIcon as typeof Instagram,
+  youtube: Youtube,
+  strava: StravaIcon as typeof Instagram,
+};
+
+const socialLinks = heroSocials.map((s) => ({
+  href: s.href,
+  icon: heroIcons[s.key],
+  label: s.label,
+  color: s.color,
+}));
 
 export default function HeroSection() {
   const ref = useRef(null);
@@ -78,7 +65,7 @@ export default function HeroSection() {
         initial={{ x: "-100%", opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 1, delay: 0.5, ease: easing.outExpo }}
-        className="absolute left-0 top-1/4 w-24 md:w-40 h-[2px] bg-gradient-to-r from-[#D4541E] to-transparent"
+        className="absolute left-0 top-1/4 w-24 md:w-40 h-[2px] bg-gradient-to-r from-[#FFC93E] to-transparent"
       />
       <motion.div
         initial={{ x: "-100%", opacity: 0 }}
@@ -90,7 +77,7 @@ export default function HeroSection() {
         initial={{ x: "-100%", opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 1.4, delay: 0.9, ease: easing.outExpo }}
-        className="absolute left-0 bottom-1/3 w-20 md:w-32 h-[1px] bg-gradient-to-r from-[#D4541E]/50 to-transparent"
+        className="absolute left-0 bottom-1/3 w-20 md:w-32 h-[1px] bg-gradient-to-r from-[#FFC93E]/50 to-transparent"
       />
 
       {/* Lignes horizontales droite */}
@@ -98,7 +85,7 @@ export default function HeroSection() {
         initial={{ x: "100%", opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 1, delay: 0.6, ease: easing.outExpo }}
-        className="absolute right-0 top-1/3 w-24 md:w-40 h-[2px] bg-gradient-to-l from-[#D4541E] to-transparent"
+        className="absolute right-0 top-1/3 w-24 md:w-40 h-[2px] bg-gradient-to-l from-[#FFC93E] to-transparent"
       />
       <motion.div
         initial={{ x: "100%", opacity: 0 }}
@@ -110,7 +97,7 @@ export default function HeroSection() {
         initial={{ x: "100%", opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 1.4, delay: 1, ease: easing.outExpo }}
-        className="absolute right-0 bottom-1/4 w-20 md:w-32 h-[1px] bg-gradient-to-l from-[#D4541E]/50 to-transparent"
+        className="absolute right-0 bottom-1/4 w-20 md:w-32 h-[1px] bg-gradient-to-l from-[#FFC93E]/50 to-transparent"
       />
 
       {/* Cercles décoratifs */}
@@ -118,7 +105,7 @@ export default function HeroSection() {
         initial={{ x: "-50%", opacity: 0, scale: 0.5 }}
         animate={{ x: 0, opacity: 0.15, scale: 1 }}
         transition={{ duration: 1.5, delay: 0.8, ease: easing.outExpo }}
-        className="absolute left-[-50px] md:left-[-100px] top-1/2 -translate-y-1/2 w-32 h-32 md:w-64 md:h-64 rounded-full border border-[#D4541E]/30"
+        className="absolute left-[-50px] md:left-[-100px] top-1/2 -translate-y-1/2 w-32 h-32 md:w-64 md:h-64 rounded-full border border-[#FFC93E]/30"
       />
       <motion.div
         initial={{ x: "50%", opacity: 0, scale: 0.5 }}
@@ -132,13 +119,13 @@ export default function HeroSection() {
         initial={{ x: "-100%", opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.8, delay: 1.2, ease: easing.outExpo }}
-        className="absolute left-8 md:left-16 top-1/4 w-2 h-2 rounded-full bg-[#D4541E] shadow-lg shadow-[#D4541E]/50"
+        className="absolute left-8 md:left-16 top-1/4 w-2 h-2 rounded-full bg-[#FFC93E] shadow-lg shadow-[#FFC93E]/50"
       />
       <motion.div
         initial={{ x: "100%", opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.8, delay: 1.3, ease: easing.outExpo }}
-        className="absolute right-8 md:right-16 bottom-1/3 w-2 h-2 rounded-full bg-[#D4541E] shadow-lg shadow-[#D4541E]/50"
+        className="absolute right-8 md:right-16 bottom-1/3 w-2 h-2 rounded-full bg-[#FFC93E] shadow-lg shadow-[#FFC93E]/50"
       />
       <motion.div
         initial={{ x: "-100%", opacity: 0 }}
@@ -239,8 +226,8 @@ export default function HeroSection() {
           transition={{ duration: 0.6, delay: 0.7, ease: easing.outExpo }}
           className="max-w-2xl mb-6 md:mb-8 px-4"
         >
-          <p className="text-lg sm:text-xl md:text-2xl text-[#FAFAFA] font-light leading-relaxed">
-            Là où d'autres s'arrêtent, <span className="text-[#D4541E] font-medium">je continue</span>.
+          <p className="text-lg sm:text-xl md:text-2xl text-[#F5F2EA] font-light leading-relaxed">
+            Là où d&apos;autres s&apos;arrêtent, <span className="text-[#FFC93E] font-medium">je continue</span>.
           </p>
           <p className="text-base sm:text-lg md:text-xl text-white/90 mt-2 md:mt-3">
             Athlète Trail & Ultra-Trail, forgé par les montagnes et la discipline.
@@ -260,7 +247,7 @@ export default function HeroSection() {
           >
             <Link
               href="/a-propos"
-              className="inline-flex items-center gap-2 md:gap-3 px-6 py-3 md:px-8 md:py-4 bg-[#D4541E] text-white text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-[#D4541E]/30 group"
+              className="inline-flex items-center gap-2 md:gap-3 px-6 py-3 md:px-8 md:py-4 bg-[#FFC93E] text-[#17150F] text-sm md:text-base font-semibold rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-[#FFC93E]/30 group"
             >
               Découvrir mon histoire
               <ChevronDown
@@ -278,7 +265,7 @@ export default function HeroSection() {
           transition={{ duration: 0.5, delay: 1.1, ease: easing.outExpo }}
           className="mt-8 md:mt-10"
         >
-          <p className="text-[#A1A1AA] text-xs md:text-sm mb-4">Suivez-moi</p>
+          <p className="text-[#B7B0A3] text-xs md:text-sm mb-4">Suivez-moi</p>
           <div className="flex items-center justify-center gap-3 md:gap-4">
             {socialLinks.map((social, index) => (
               <motion.a

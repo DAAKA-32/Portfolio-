@@ -43,12 +43,12 @@ const contactMethods = [
     title: "Localisation",
     value: "Saint-Étienne, France",
     href: null,
-    description: "Basé au cœur des montagnes",
+    description: "Entre Massif Central et Alpes",
   },
   {
     icon: Clock,
     title: "Disponibilité",
-    value: "Sous 48h",
+    value: "Sous 24h",
     href: null,
     description: "Temps de réponse moyen",
   },
@@ -68,7 +68,7 @@ const StravaIcon = ({ className = "" }: { className?: string }) => (
 const socialLinks = [
   { name: "Instagram", icon: Instagram, href: "https://www.instagram.com/emilien_n_/", color: "#E4405F" },
   { name: "LinkedIn", icon: Linkedin, href: "https://www.linkedin.com/in/emilien-nepveu-58a38127a/", color: "#0A66C2" },
-  { name: "YouTube", icon: Youtube, href: "https://www.youtube.com/@Power_Growth_7", color: "#FF0000" },
+  { name: "YouTube", icon: Youtube, href: "https://www.youtube.com/@E_milien", color: "#FF0000" },
   { name: "Strava", icon: StravaIcon, href: "https://www.strava.com/athletes/125363692", color: "#FC4C02" },
 ];
 
@@ -152,17 +152,17 @@ ${formData.message}
   };
 
   return (
-    <main className="min-h-screen bg-[#09090B]">
+    <main className="min-h-screen bg-[#16140F]">
       <Header />
 
       {/* Hero Section */}
       <section className="relative pt-24 md:pt-32 pb-12 md:pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#D4541E]/5 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFC93E]/5 to-transparent" />
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.2, ease: easing.outExpo }}
-          className="absolute top-40 right-10 md:right-20 w-64 md:w-96 h-64 md:h-96 bg-[#D4541E]/5 rounded-full blur-3xl"
+          className="absolute top-40 right-10 md:right-20 w-64 md:w-96 h-64 md:h-96 bg-[#FFC93E]/5 rounded-full blur-3xl"
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 text-center">
@@ -175,16 +175,16 @@ ${formData.message}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.1, ease: easing.outExpo }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-[#D4541E]/10 border border-[#D4541E]/20 mb-4 md:mb-6"
+              className="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-[#FFC93E]/10 border border-[#FFC93E]/20 mb-4 md:mb-6"
             >
               <motion.div
                 initial={{ rotate: -180, scale: 0 }}
                 animate={{ rotate: 0, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 200, damping: 15 }}
               >
-                <Mail className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#D4541E]" />
+                <Mail className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#FFC93E]" />
               </motion.div>
-              <span className="text-[#D4541E] text-xs md:text-sm font-semibold">Contact</span>
+              <span className="text-[#FFC93E] text-xs md:text-sm font-semibold">Contact</span>
             </motion.div>
 
             <motion.h1
@@ -193,16 +193,17 @@ ${formData.message}
               transition={{ duration: 0.6, delay: 0.15, ease: easing.outExpo }}
               className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 md:mb-6"
             >
-              Écrivons l'histoire <span className="text-[#D4541E]">ensemble</span>
+              Écrivons l&apos;histoire <span className="text-[#FFC93E]">ensemble</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.25, ease: easing.outExpo }}
-              className="text-[#A1A1AA] text-base md:text-xl max-w-2xl mx-auto px-4"
+              className="text-[#B7B0A3] text-base md:text-xl max-w-2xl mx-auto px-4"
             >
-              Vous souhaitez devenir partenaire ou simplement échanger ?
-              Je suis toujours ouvert aux nouvelles opportunités de collaboration.
+              Partenaire potentiel, média ou simple curieux : si nos valeurs se
+              rencontrent, bâtissons une collaboration utile et durable. Je réponds
+              personnellement, sous 24 h.
             </motion.p>
           </motion.div>
         </div>
@@ -220,29 +221,29 @@ ${formData.message}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.6, delay: index * 0.1, ease: easing.outExpo }}
                 whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3, ease: easing.outExpo } }}
-                className="p-4 md:p-6 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 text-center hover:bg-white/10 hover:border-[#D4541E]/30 transition-colors duration-300"
+                className="p-4 md:p-6 rounded-xl md:rounded-2xl bg-white/5 border border-white/10 text-center hover:bg-white/10 hover:border-[#FFC93E]/30 transition-colors duration-300"
               >
                 <motion.div
                   initial={{ scale: 0, rotate: -180 }}
                   whileInView={{ scale: 1, rotate: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.2 + index * 0.1, type: "spring", stiffness: 200, damping: 15 }}
-                  className="w-10 h-10 md:w-14 md:h-14 rounded-xl bg-[#D4541E]/10 flex items-center justify-center mx-auto mb-3 md:mb-4"
+                  className="w-10 h-10 md:w-14 md:h-14 rounded-xl bg-[#FFC93E]/10 flex items-center justify-center mx-auto mb-3 md:mb-4"
                 >
-                  <method.icon className="w-5 h-5 md:w-7 md:h-7 text-[#D4541E]" />
+                  <method.icon className="w-5 h-5 md:w-7 md:h-7 text-[#FFC93E]" />
                 </motion.div>
                 <h3 className="text-white font-semibold text-base md:text-lg mb-1">{method.title}</h3>
                 {method.href ? (
                   <a
                     href={method.href}
-                    className="text-[#D4541E] hover:underline font-medium text-sm md:text-base"
+                    className="text-[#FFC93E] hover:underline font-medium text-sm md:text-base"
                   >
                     {method.value}
                   </a>
                 ) : (
                   <p className="text-white font-medium text-sm md:text-base">{method.value}</p>
                 )}
-                <p className="text-[#A1A1AA] text-xs md:text-sm mt-1 md:mt-2">{method.description}</p>
+                <p className="text-[#B7B0A3] text-xs md:text-sm mt-1 md:mt-2">{method.description}</p>
               </motion.div>
             ))}
           </div>
@@ -270,7 +271,7 @@ ${formData.message}
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-3 md:mb-4">
                   Envoyez-moi un message
                 </h2>
-                <p className="text-[#A1A1AA] text-sm md:text-base">
+                <p className="text-[#B7B0A3] text-sm md:text-base">
                   Remplissez le formulaire ci-dessous et je vous répondrai dans les plus brefs délais.
                 </p>
               </motion.div>
@@ -288,7 +289,7 @@ ${formData.message}
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#D4541E] transition-colors"
+                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#B7B0A3] focus:outline-none focus:border-[#FFC93E] transition-colors"
                       placeholder="Votre nom"
                     />
                   </div>
@@ -303,7 +304,7 @@ ${formData.message}
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#D4541E] transition-colors"
+                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#B7B0A3] focus:outline-none focus:border-[#FFC93E] transition-colors"
                       placeholder="votre@email.com"
                     />
                   </div>
@@ -320,7 +321,7 @@ ${formData.message}
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#D4541E] transition-colors"
+                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#B7B0A3] focus:outline-none focus:border-[#FFC93E] transition-colors"
                       placeholder="Nom de votre entreprise"
                     />
                   </div>
@@ -334,13 +335,13 @@ ${formData.message}
                       value={formData.subject}
                       onChange={handleChange}
                       required
-                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base focus:outline-none focus:border-[#D4541E] transition-colors appearance-none cursor-pointer"
+                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base focus:outline-none focus:border-[#FFC93E] transition-colors appearance-none cursor-pointer"
                     >
                       {subjectOptions.map((option) => (
                         <option
                           key={option.value}
                           value={option.value}
-                          className="bg-[#09090B] text-white"
+                          className="bg-[#16140F] text-white"
                         >
                           {option.label}
                         </option>
@@ -360,7 +361,7 @@ ${formData.message}
                     onChange={handleChange}
                     required
                     rows={5}
-                    className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#D4541E] transition-colors resize-none"
+                    className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#B7B0A3] focus:outline-none focus:border-[#FFC93E] transition-colors resize-none"
                     placeholder="Décrivez votre projet ou votre demande..."
                   />
                 </div>
@@ -464,7 +465,7 @@ ${formData.message}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3, ease: easing.outExpo }}
                 whileHover={{ y: -5, transition: { duration: 0.3, ease: easing.outExpo } }}
-                className="p-4 md:p-8 rounded-xl md:rounded-2xl bg-gradient-to-br from-[#D4541E]/10 to-transparent border border-[#D4541E]/20"
+                className="p-4 md:p-8 rounded-xl md:rounded-2xl bg-gradient-to-br from-[#FFC93E]/10 to-transparent border border-[#FFC93E]/20"
               >
                 <motion.div
                   initial={{ scale: 0, rotate: -180 }}
@@ -472,12 +473,12 @@ ${formData.message}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.4, type: "spring", stiffness: 200, damping: 15 }}
                 >
-                  <MessageSquare className="w-8 h-8 md:w-10 md:h-10 text-[#D4541E] mb-3 md:mb-4" />
+                  <MessageSquare className="w-8 h-8 md:w-10 md:h-10 text-[#FFC93E] mb-3 md:mb-4" />
                 </motion.div>
                 <h3 className="text-white font-semibold text-lg md:text-xl mb-3 md:mb-4">
                   Pourquoi me contacter ?
                 </h3>
-                <ul className="space-y-2 md:space-y-3 text-[#A1A1AA] text-sm md:text-base">
+                <ul className="space-y-2 md:space-y-3 text-[#B7B0A3] text-sm md:text-base">
                   {[
                     "Proposition de partenariat ou sponsoring",
                     "Collaboration pour un événement",
@@ -536,10 +537,10 @@ ${formData.message}
                         />
                       </div>
                       <div>
-                        <p className="text-white font-medium text-sm md:text-base group-hover:text-[#D4541E] transition-colors">
+                        <p className="text-white font-medium text-sm md:text-base group-hover:text-[#FFC93E] transition-colors">
                           {social.name}
                         </p>
-                        <p className="text-[#A1A1AA] text-xs md:text-sm">Suivez-moi</p>
+                        <p className="text-[#B7B0A3] text-xs md:text-sm">Suivez-moi</p>
                       </div>
                     </motion.a>
                   ))}
@@ -561,15 +562,15 @@ ${formData.message}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.6, type: "spring", stiffness: 200, damping: 15 }}
                 >
-                  <Clock className="w-8 h-8 md:w-10 md:h-10 text-[#D4541E] mb-3 md:mb-4" />
+                  <Clock className="w-8 h-8 md:w-10 md:h-10 text-[#FFC93E] mb-3 md:mb-4" />
                 </motion.div>
                 <h3 className="text-white font-semibold text-lg md:text-xl mb-2">
                   Temps de réponse
                 </h3>
-                <p className="text-[#A1A1AA] text-sm md:text-base">
-                  Je m'engage à répondre à toutes les demandes sous{" "}
-                  <span className="text-[#D4541E] font-semibold">48 heures</span>.
-                  Pour les demandes urgentes, n'hésitez pas à me contacter via
+                <p className="text-[#B7B0A3] text-sm md:text-base">
+                  Je m&apos;engage à répondre à toutes les demandes sous{" "}
+                  <span className="text-[#FFC93E] font-semibold">24 heures</span>.
+                  Pour les demandes urgentes, n&apos;hésitez pas à me contacter via
                   les réseaux sociaux.
                 </p>
               </motion.div>
@@ -579,7 +580,7 @@ ${formData.message}
       </section>
 
       {/* Conclusion */}
-      <section className="py-12 md:py-16 bg-[#09090B]">
+      <section className="py-12 md:py-16 bg-[#16140F]">
         <div className="max-w-3xl mx-auto px-4 md:px-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -587,11 +588,11 @@ ${formData.message}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7, ease: easing.outExpo }}
           >
-            <p className="text-base md:text-xl text-[#A1A1AA] leading-relaxed mb-3 md:mb-4">
-              Merci d'avoir pris le temps de découvrir mon parcours.
+            <p className="text-base md:text-xl text-[#B7B0A3] leading-relaxed mb-3 md:mb-4">
+              Merci d&apos;avoir pris le temps de découvrir mon parcours.
             </p>
             <p className="text-sm md:text-lg text-white font-medium">
-              Chaque message compte. <span className="text-[#D4541E]">À bientôt sur les sentiers.</span>
+              Chaque message compte. <span className="text-[#FFC93E]">À bientôt sur les sentiers.</span>
             </p>
           </motion.div>
         </div>

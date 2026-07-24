@@ -49,7 +49,7 @@ export default function LoadingScreen() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#09090B]"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#16140F]"
         >
           {/* Logo / Initiales animées */}
           <motion.div
@@ -95,8 +95,8 @@ export default function LoadingScreen() {
               />
               <defs>
                 <linearGradient id="loader-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FF6B35" />
-                  <stop offset="100%" stopColor="#FF9F75" />
+                  <stop offset="0%" stopColor="#FFC93E" />
+                  <stop offset="100%" stopColor="#FFE29A" />
                 </linearGradient>
               </defs>
             </svg>

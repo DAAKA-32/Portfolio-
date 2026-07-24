@@ -171,7 +171,7 @@ function ActivityMap({ polyline, className }: { polyline: string; className?: st
         <defs>
           <linearGradient id="routeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FC4C02" />
-            <stop offset="100%" stopColor="#D4541E" />
+            <stop offset="100%" stopColor="#FFC93E" />
           </linearGradient>
           <filter id="glow">
             <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
@@ -248,7 +248,7 @@ export default function StravaActivities() {
 
   if (loading) {
     return (
-      <section className="py-24 bg-gradient-to-b from-[#09090B] to-[#0F0F11]">
+      <section className="py-24 bg-gradient-to-b from-[#16140F] to-[#0F0F11]">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
             <div className="animate-pulse space-y-4">
@@ -269,10 +269,10 @@ export default function StravaActivities() {
   if (error || !data) {
     if (process.env.NODE_ENV === "development") {
       return (
-        <section className="py-24 bg-gradient-to-b from-[#09090B] to-[#0F0F11]">
+        <section className="py-24 bg-gradient-to-b from-[#16140F] to-[#0F0F11]">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center p-8 rounded-2xl bg-white/5 border border-white/10">
-              <p className="text-[#A1A1AA]">Strava: {error || "Données non disponibles"}</p>
+              <p className="text-[#B7B0A3]">Strava: {error || "Données non disponibles"}</p>
             </div>
           </div>
         </section>
@@ -291,7 +291,7 @@ export default function StravaActivities() {
   const stats = data.stats;
 
   return (
-    <section className="py-24 bg-gradient-to-b from-[#09090B] to-[#0F0F11] overflow-hidden">
+    <section className="py-24 bg-gradient-to-b from-[#16140F] to-[#0F0F11] overflow-hidden">
       <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
         <motion.div
@@ -310,7 +310,7 @@ export default function StravaActivities() {
           <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-4">
             Mes dernières <span className="text-[#FC4C02]">sorties trail</span>
           </h2>
-          <p className="text-[#A1A1AA] text-lg max-w-xl mx-auto">
+          <p className="text-[#B7B0A3] text-lg max-w-xl mx-auto">
             La discipline forge les champions. Chaque sortie compte.
           </p>
         </motion.div>
@@ -329,7 +329,7 @@ export default function StravaActivities() {
             </div>
             <div>
               <p className="text-2xl font-bold text-white">{stats.all_run_totals?.count || 0}</p>
-              <p className="text-[#A1A1AA] text-sm">courses</p>
+              <p className="text-[#B7B0A3] text-sm">courses</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -338,7 +338,7 @@ export default function StravaActivities() {
             </div>
             <div>
               <p className="text-2xl font-bold text-white">{formatDistance(stats.all_run_totals?.distance || 0)} km</p>
-              <p className="text-[#A1A1AA] text-sm">parcourus</p>
+              <p className="text-[#B7B0A3] text-sm">parcourus</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -347,7 +347,7 @@ export default function StravaActivities() {
             </div>
             <div>
               <p className="text-2xl font-bold text-white">{Math.round(stats.all_run_totals?.elevation_gain || 0).toLocaleString()} m</p>
-              <p className="text-[#A1A1AA] text-sm">de D+</p>
+              <p className="text-[#B7B0A3] text-sm">de D+</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -356,7 +356,7 @@ export default function StravaActivities() {
             </div>
             <div>
               <p className="text-2xl font-bold text-white">{Math.round((stats.all_run_totals?.moving_time || 0) / 3600)}h</p>
-              <p className="text-[#A1A1AA] text-sm">d'effort</p>
+              <p className="text-[#B7B0A3] text-sm">d'effort</p>
             </div>
           </div>
         </motion.div>
@@ -408,7 +408,7 @@ export default function StravaActivities() {
                       <h3 className="text-white font-semibold truncate group-hover:text-[#FC4C02] transition-colors">
                         {activity.name}
                       </h3>
-                      <p className="text-[#A1A1AA] text-sm capitalize">
+                      <p className="text-[#B7B0A3] text-sm capitalize">
                         {(activity.sport_type || activity.type).replace("Run", "Course").replace("TrailRun", "Trail")}
                       </p>
                     </div>
@@ -418,22 +418,22 @@ export default function StravaActivities() {
                   <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/10">
                     <div className="text-center">
                       <p className="text-white font-bold">{formatDistance(activity.distance)}</p>
-                      <p className="text-[#A1A1AA] text-xs">km</p>
+                      <p className="text-[#B7B0A3] text-xs">km</p>
                     </div>
                     <div className="text-center">
                       <p className="text-white font-bold">{formatDuration(activity.moving_time)}</p>
-                      <p className="text-[#A1A1AA] text-xs">durée</p>
+                      <p className="text-[#B7B0A3] text-xs">durée</p>
                     </div>
                     <div className="text-center">
                       <p className="text-white font-bold">{Math.round(activity.total_elevation_gain)}</p>
-                      <p className="text-[#A1A1AA] text-xs">m D+</p>
+                      <p className="text-[#B7B0A3] text-xs">m D+</p>
                     </div>
                   </div>
 
                   {/* Allure */}
                   {activity.average_speed > 0 && (
                     <div className="mt-3 pt-3 border-t border-white/10 flex items-center justify-center gap-2">
-                      <span className="text-[#A1A1AA] text-sm">Allure:</span>
+                      <span className="text-[#B7B0A3] text-sm">Allure:</span>
                       <span className="text-[#FC4C02] font-semibold">{formatPace(activity.average_speed)}/km</span>
                     </div>
                   )}

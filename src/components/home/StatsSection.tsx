@@ -49,7 +49,7 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
   return (
     <span ref={ref} className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white">
       {count.toLocaleString()}
-      <span className="text-[#D4541E]">{suffix}</span>
+      <span className="text-[#FFC93E]">{suffix}</span>
     </span>
   );
 }
@@ -146,7 +146,7 @@ export default function StatsSection() {
   };
 
   return (
-    <section className="relative py-12 md:py-24 bg-[#09090B] overflow-hidden">
+    <section className="relative py-12 md:py-24 bg-[#16140F] overflow-hidden">
       {/* Background pattern avec fade-in */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -180,7 +180,7 @@ export default function StatsSection() {
             transition={{ duration: 0.5, delay: 0.1, ease: easing.outExpo }}
             className="inline-flex items-center gap-2 mb-4"
           >
-            <span className="text-[#D4541E] text-sm font-semibold tracking-[0.2em] uppercase">
+            <span className="text-[#FFC93E] text-sm font-semibold tracking-[0.2em] uppercase">
               Performances
             </span>
             <motion.span
@@ -200,14 +200,14 @@ export default function StatsSection() {
             transition={{ duration: 0.6, delay: 0.15, ease: easing.outExpo }}
             className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4"
           >
-            Les chiffres qui <span className="text-[#D4541E]">parlent</span>
+            Les chiffres qui <span className="text-[#FFC93E]">parlent</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.25, ease: easing.outExpo }}
-            className="text-[#A1A1AA] text-sm md:text-lg max-w-2xl mx-auto px-4"
+            className="text-[#B7B0A3] text-sm md:text-lg max-w-2xl mx-auto px-4"
           >
             Chaque kilomètre, chaque mètre de dénivelé raconte une histoire de dépassement et de persévérance.
           </motion.p>
@@ -232,7 +232,7 @@ export default function StatsSection() {
               }}
               className="relative group"
             >
-              <div className="text-center p-4 sm:p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm transition-colors duration-300 hover:bg-white/10 hover:border-[#D4541E]/30">
+              <div className="text-center p-4 sm:p-6 md:p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm transition-colors duration-300 hover:bg-white/10 hover:border-[#FFC93E]/30">
                 <motion.div
                   initial={{ scale: 0, rotate: -180 }}
                   whileInView={{ scale: 1, rotate: 0 }}
@@ -246,13 +246,13 @@ export default function StatsSection() {
                   }}
                   className="mb-4 flex justify-center"
                 >
-                  <div className="p-3 rounded-xl bg-[#D4541E]/10 group-hover:bg-[#D4541E]/20 transition-colors duration-300">
-                    <stat.icon className="w-6 h-6 text-[#D4541E]" />
+                  <div className="p-3 rounded-xl bg-[#FFC93E]/10 group-hover:bg-[#FFC93E]/20 transition-colors duration-300">
+                    <stat.icon className="w-6 h-6 text-[#FFC93E]" />
                   </div>
                 </motion.div>
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 <p className="text-white font-semibold mt-2 md:mt-3 text-sm md:text-lg">{stat.label}</p>
-                <p className="text-[#A1A1AA] text-xs md:text-sm mt-1 hidden sm:block">{stat.subtext}</p>
+                <p className="text-[#B7B0A3] text-xs md:text-sm mt-1 hidden sm:block">{stat.subtext}</p>
               </div>
             </motion.div>
           ))}

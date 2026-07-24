@@ -39,7 +39,7 @@ const socialLinks = [
     color: "#0A66C2"
   },
   {
-    href: "https://www.youtube.com/@Power_Growth_7",
+    href: "https://www.youtube.com/@E_milien",
     icon: Youtube,
     label: "YouTube",
     color: "#FF0000"
@@ -58,7 +58,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#09090B] border-t border-white/10">
+    <footer className="relative bg-[#16140F] border-t border-white/10">
       {/* VERSION MOBILE - Compact */}
       <div className="md:hidden">
         <div className="max-w-7xl mx-auto px-4 py-6">
@@ -87,7 +87,7 @@ export default function Footer() {
                   borderColor: social.color,
                 }}
                 whileTap={{ scale: 0.95 }}
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#A1A1AA] hover:text-white transition-all duration-300"
+                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#B7B0A3] hover:text-white transition-all duration-300"
                 aria-label={social.label}
               >
                 <social.icon size={18} />
@@ -108,10 +108,10 @@ export default function Footer() {
               <div className="flex flex-col items-center gap-2">
                 <Link href="/" className="inline-block">
                   <span className="text-sm font-display font-bold text-white">
-                    E.<span className="text-[#D4541E]">NEPVEU</span>
+                    E.<span className="text-[#FFC93E]">NEPVEU</span>
                   </span>
                 </Link>
-                <p className="text-[#71717A] text-[10px]">
+                <p className="text-[#8F8A80] text-[10px]">
                   © {new Date().getFullYear()} Tous droits réservés
                 </p>
               </div>
@@ -120,13 +120,13 @@ export default function Footer() {
               <div className="flex items-center gap-3 text-[10px]">
                 <Link
                   href="/mentions-legales"
-                  className="text-[#71717A] hover:text-white transition-colors"
+                  className="text-[#8F8A80] hover:text-white transition-colors"
                 >
                   Mentions légales
                 </Link>
                 <Link
                   href="/politique-confidentialite"
-                  className="text-[#71717A] hover:text-white transition-colors"
+                  className="text-[#8F8A80] hover:text-white transition-colors"
                 >
                   Confidentialité
                 </Link>
@@ -137,7 +137,7 @@ export default function Footer() {
                 onClick={scrollToTop}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
-                className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#71717A] hover:bg-[#D4541E] hover:border-[#D4541E] hover:text-white transition-all duration-300"
+                className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#8F8A80] hover:bg-[#FFC93E] hover:border-[#FFC93E] hover:text-[#17150F] transition-all duration-300"
                 aria-label="Retour en haut"
               >
                 <ArrowUp size={14} />
@@ -161,18 +161,19 @@ export default function Footer() {
             >
               <Link href="/" className="inline-block mb-6">
                 <span className="text-2xl font-display font-bold text-white">
-                  E.<span className="text-[#D4541E]">NEPVEU</span>
+                  E.<span className="text-[#FFC93E]">NEPVEU</span>
                 </span>
               </Link>
-              <p className="text-[#A1A1AA] text-base leading-relaxed mb-6 max-w-md">
-                Athlète Trail & Ultra-Trail passionné, forgé par les montagnes et la discipline.
+              <p className="text-[#B7B0A3] text-base leading-relaxed mb-6 max-w-md">
+                Athlète Trail &amp; Ultra-Trail, forgé par les montagnes et la discipline.
+                Je transforme chaque défi en contenu authentique pour les marques outdoor.
               </p>
-              <div className="flex items-center gap-2 text-[#A1A1AA] text-sm mb-2">
-                <MapPin size={16} className="text-[#D4541E]" />
+              <div className="flex items-center gap-2 text-[#B7B0A3] text-sm mb-2">
+                <MapPin size={16} className="text-[#FFC93E]" />
                 <span>Saint-Étienne, France</span>
               </div>
-              <div className="flex items-center gap-2 text-[#A1A1AA] text-sm">
-                <Mail size={16} className="text-[#D4541E]" />
+              <div className="flex items-center gap-2 text-[#B7B0A3] text-sm">
+                <Mail size={16} className="text-[#FFC93E]" />
                 <a
                   href="mailto:emilien.nepveu@gmail.com"
                   className="hover:text-white transition-colors"
@@ -201,7 +202,7 @@ export default function Footer() {
                   >
                     <Link
                       href={link.href}
-                      className="text-[#A1A1AA] text-sm hover:text-[#D4541E] transition-colors duration-200"
+                      className="text-[#B7B0A3] text-sm hover:text-[#FFC93E] transition-colors duration-200"
                     >
                       {link.label}
                     </Link>
@@ -236,7 +237,7 @@ export default function Footer() {
                       borderColor: social.color,
                     }}
                     whileTap={{ scale: 0.95 }}
-                    className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#A1A1AA] hover:text-white transition-all duration-300"
+                    className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#B7B0A3] hover:text-white transition-all duration-300"
                     aria-label={social.label}
                   >
                     <social.icon size={18} />
@@ -261,7 +262,7 @@ export default function Footer() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.5 }}
-              className="text-[#A1A1AA] text-sm"
+              className="text-[#B7B0A3] text-sm"
             >
               © {new Date().getFullYear()} Emilien Nepveu. Tous droits réservés.
             </motion.p>
@@ -275,13 +276,13 @@ export default function Footer() {
             >
               <Link
                 href="/mentions-legales"
-                className="text-[#A1A1AA] text-sm hover:text-white transition-colors"
+                className="text-[#B7B0A3] text-sm hover:text-white transition-colors"
               >
                 Mentions légales
               </Link>
               <Link
                 href="/politique-confidentialite"
-                className="text-[#A1A1AA] text-sm hover:text-white transition-colors"
+                className="text-[#B7B0A3] text-sm hover:text-white transition-colors"
               >
                 Confidentialité
               </Link>
@@ -296,7 +297,7 @@ export default function Footer() {
               transition={{ duration: 0.4, delay: 0.6 }}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#A1A1AA] hover:bg-[#D4541E] hover:border-[#D4541E] hover:text-white transition-all duration-300"
+              className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#B7B0A3] hover:bg-[#FFC93E] hover:border-[#FFC93E] hover:text-[#17150F] transition-all duration-300"
               aria-label="Retour en haut"
             >
               <ArrowUp size={18} />

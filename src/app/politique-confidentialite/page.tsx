@@ -7,7 +7,7 @@ import { easing } from "@/lib/animations";
 
 export default function PolitiqueConfidentialitePage() {
   return (
-    <main className="min-h-screen bg-[#09090B]">
+    <main className="min-h-screen bg-[#16140F]">
       <Header />
 
       <section className="pt-24 md:pt-32 pb-12 md:pb-20">
@@ -18,10 +18,10 @@ export default function PolitiqueConfidentialitePage() {
             transition={{ duration: 0.7, ease: easing.outExpo }}
           >
             <h1 className="font-display text-2xl md:text-4xl font-bold text-white mb-8">
-              Politique de <span className="text-[#D4541E]">confidentialité</span>
+              Politique de <span className="text-[#FFC93E]">confidentialité</span>
             </h1>
 
-            <div className="space-y-8 text-[#A1A1AA] text-sm md:text-base leading-relaxed">
+            <div className="space-y-8 text-[#B7B0A3] text-sm md:text-base leading-relaxed">
               <section>
                 <h2 className="text-white font-semibold text-lg md:text-xl mb-3">
                   1. Introduction
@@ -55,7 +55,7 @@ export default function PolitiqueConfidentialitePage() {
                 </p>
                 <ul className="list-disc list-inside mt-2 space-y-1 ml-4">
                   <li>Répondre à vos demandes de contact</li>
-                  <li>Améliorer l'expérience utilisateur du site</li>
+                  <li>Améliorer l&apos;expérience utilisateur du site</li>
                   <li>Analyser le trafic et les performances du site</li>
                 </ul>
               </section>
@@ -81,8 +81,8 @@ export default function PolitiqueConfidentialitePage() {
                   être partagées uniquement avec :
                 </p>
                 <ul className="list-disc list-inside mt-2 space-y-1 ml-4">
-                  <li>Les prestataires d'hébergement (Vercel)</li>
-                  <li>Les services d'analyse (si applicable)</li>
+                  <li>Les prestataires d&apos;hébergement (Vercel)</li>
+                  <li>Les services d&apos;analyse (si applicable)</li>
                 </ul>
               </section>
 
@@ -105,16 +105,16 @@ export default function PolitiqueConfidentialitePage() {
                   vous disposez des droits suivants :
                 </p>
                 <ul className="list-disc list-inside mt-2 space-y-1 ml-4">
-                  <li>Droit d'accès à vos données</li>
+                  <li>Droit d&apos;accès à vos données</li>
                   <li>Droit de rectification</li>
-                  <li>Droit à l'effacement</li>
+                  <li>Droit à l&apos;effacement</li>
                   <li>Droit à la limitation du traitement</li>
                   <li>Droit à la portabilité</li>
-                  <li>Droit d'opposition</li>
+                  <li>Droit d&apos;opposition</li>
                 </ul>
                 <p className="mt-3">
                   Pour exercer ces droits, contactez-moi à : {" "}
-                  <a href="mailto:emilien.nepveu@gmail.com" className="text-[#D4541E] hover:underline">
+                  <a href="mailto:emilien.nepveu@gmail.com" className="text-[#FFC93E] hover:underline">
                     emilien.nepveu@gmail.com
                   </a>
                 </p>
@@ -141,7 +141,7 @@ export default function PolitiqueConfidentialitePage() {
                 </p>
               </section>
 
-              <p className="text-[#71717A] text-xs md:text-sm pt-4 border-t border-white/10">
+              <p className="text-[#8F8A80] text-xs md:text-sm pt-4 border-t border-white/10">
                 Dernière mise à jour : Décembre 2025
               </p>
             </div>

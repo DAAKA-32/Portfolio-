@@ -7,7 +7,7 @@ import { easing } from "@/lib/animations";
 
 export default function MentionsLegalesPage() {
   return (
-    <main className="min-h-screen bg-[#09090B]">
+    <main className="min-h-screen bg-[#16140F]">
       <Header />
 
       <section className="pt-24 md:pt-32 pb-12 md:pb-20">
@@ -18,10 +18,10 @@ export default function MentionsLegalesPage() {
             transition={{ duration: 0.7, ease: easing.outExpo }}
           >
             <h1 className="font-display text-2xl md:text-4xl font-bold text-white mb-8">
-              Mentions <span className="text-[#D4541E]">légales</span>
+              Mentions <span className="text-[#FFC93E]">légales</span>
             </h1>
 
-            <div className="space-y-8 text-[#A1A1AA] text-sm md:text-base leading-relaxed">
+            <div className="space-y-8 text-[#B7B0A3] text-sm md:text-base leading-relaxed">
               <section>
                 <h2 className="text-white font-semibold text-lg md:text-xl mb-3">
                   1. Éditeur du site
@@ -31,7 +31,7 @@ export default function MentionsLegalesPage() {
                   athlète Trail & Ultra-Trail.
                 </p>
                 <p className="mt-2">
-                  Email : <a href="mailto:emilien.nepveu@gmail.com" className="text-[#D4541E] hover:underline">emilien.nepveu@gmail.com</a>
+                  Email : <a href="mailto:emilien.nepveu@gmail.com" className="text-[#FFC93E] hover:underline">emilien.nepveu@gmail.com</a>
                 </p>
                 <p className="mt-2">
                   Localisation : Saint-Étienne, France
@@ -55,8 +55,8 @@ export default function MentionsLegalesPage() {
                   3. Propriété intellectuelle
                 </h2>
                 <p>
-                  L'ensemble du contenu de ce site (textes, images, vidéos, logos, graphismes)
-                  est la propriété exclusive d'Emilien Nepveu, sauf mention contraire.
+                  L&apos;ensemble du contenu de ce site (textes, images, vidéos, logos, graphismes)
+                  est la propriété exclusive d&apos;Emilien Nepveu, sauf mention contraire.
                   Toute reproduction, distribution, modification ou utilisation de ces éléments
                   sans autorisation préalable est strictement interdite.
                 </p>
@@ -67,8 +67,8 @@ export default function MentionsLegalesPage() {
                   4. Crédits photographiques
                 </h2>
                 <p>
-                  Les photographies présentes sur ce site sont la propriété d'Emilien Nepveu
-                  ou utilisées avec l'autorisation de leurs auteurs respectifs.
+                  Les photographies présentes sur ce site sont la propriété d&apos;Emilien Nepveu
+                  ou utilisées avec l&apos;autorisation de leurs auteurs respectifs.
                 </p>
               </section>
 
@@ -88,7 +88,7 @@ export default function MentionsLegalesPage() {
                   6. Liens hypertextes
                 </h2>
                 <p>
-                  Ce site peut contenir des liens vers d'autres sites. Emilien Nepveu n'exerce
+                  Ce site peut contenir des liens vers d&apos;autres sites. Emilien Nepveu n&apos;exerce
                   aucun contrôle sur ces sites et décline toute responsabilité quant à leur contenu.
                 </p>
               </section>
@@ -103,7 +103,7 @@ export default function MentionsLegalesPage() {
                 </p>
               </section>
 
-              <p className="text-[#71717A] text-xs md:text-sm pt-4 border-t border-white/10">
+              <p className="text-[#8F8A80] text-xs md:text-sm pt-4 border-t border-white/10">
                 Dernière mise à jour : Décembre 2025
               </p>
             </div>

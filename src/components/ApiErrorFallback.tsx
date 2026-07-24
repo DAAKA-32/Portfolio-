@@ -23,12 +23,12 @@ export default function ApiErrorFallback({
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         transition={{ type: "spring", stiffness: 200, damping: 15 }}
-        className="w-12 h-12 rounded-full bg-[#D4541E]/10 flex items-center justify-center mb-4"
+        className="w-12 h-12 rounded-full bg-[#FFC93E]/10 flex items-center justify-center mb-4"
       >
-        <WifiOff className="w-6 h-6 text-[#D4541E]" />
+        <WifiOff className="w-6 h-6 text-[#FFC93E]" />
       </motion.div>
 
-      <p className="text-[#A1A1AA] text-sm text-center mb-4">{message}</p>
+      <p className="text-[#B7B0A3] text-sm text-center mb-4">{message}</p>
 
       {onRetry && (
         <motion.button

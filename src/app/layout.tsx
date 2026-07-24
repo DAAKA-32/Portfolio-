@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Anton, Oswald } from "next/font/google";
 import "./globals.css";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import ErrorBoundary from "@/components/ErrorBoundary";
-import BackgroundMusic from "@/components/layout/BackgroundMusic";
 
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+// Display poster font — heavy condensed, "Dossier Sponsoring" headline identity
+const anton = Anton({
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext"],
+  weight: ["400"],
+  display: "swap",
+});
+
+// Condensed technical grotesque — eyebrows, labels, stats, handles
+const oswald = Oswald({
+  variable: "--font-condensed",
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -88,9 +96,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr">
-      <body className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
+      <body className={`${inter.variable} ${anton.variable} ${oswald.variable} antialiased`}>
         <ScrollProgress />
-        <BackgroundMusic />
         <ErrorBoundary>
           {children}
         </ErrorBoundary>

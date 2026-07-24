@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, Mountain, Timer, Bike, MapPin } from "lucide-react";
+import { Calendar, Mountain, Timer, MapPin } from "lucide-react";
 import Image from "next/image";
 import { easing } from "@/lib/animations";
 
@@ -10,37 +10,27 @@ const goals = [
     icon: Mountain,
     title: "Alpinisme",
     target: "Ascension du Mont-Blanc",
-    date: "2025",
-    description: "Le toit de l'Europe. 4 808 mètres d'altitude, l'aboutissement d'années de préparation en haute montagne.",
+    date: "2027",
+    description: "Le toit de l'Europe — 4 808 mètres. L'aboutissement de plusieurs années de préparation en haute montagne.",
     image: "/images/mont-blanc.jpg",
-    location: "Chamonix, France",
-    color: "#D4541E",
+    location: "Massif du Mont-Blanc",
+    color: "#FFC93E",
   },
   {
     icon: Timer,
-    title: "Endurance",
-    target: "Backyard Ultra",
-    date: "2025",
-    description: "Courir jusqu'à ce qu'il n'en reste qu'un. 6,7km toutes les heures, sans limite de temps.",
-    image: "/images/backyard.jpg",
+    title: "Ultra-endurance",
+    target: "Traversée de la France en courant",
+    date: "2027",
+    description: "Relier la France à pied, d'un bout à l'autre. Un défi d'endurance absolu, à la seule force des jambes.",
+    image: "/images/trail-70km.jpg",
     location: "France",
-    color: "#22D3EE",
-  },
-  {
-    icon: Bike,
-    title: "Aventure",
-    target: "Traversée de la France",
-    date: "2026",
-    description: "Relier Saint-Étienne à Troyes à vélo en 1 à 2 jours. Un défi d'endurance et de découverte.",
-    image: "/images/velo.jpg",
-    location: "France",
-    color: "#22C55E",
+    color: "#5E9B94",
   },
 ];
 
 export default function GoalsSection() {
   return (
-    <section className="py-12 md:py-24 bg-[#09090B]">
+    <section className="py-12 md:py-24 bg-[#16140F]">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         {/* Header */}
         <motion.div
@@ -55,10 +45,10 @@ export default function GoalsSection() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1, ease: easing.outExpo }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D4541E]/10 border border-[#D4541E]/20 mb-4"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FFC93E]/10 border border-[#FFC93E]/20 mb-4"
           >
-            <Calendar className="w-4 h-4 text-[#D4541E]" />
-            <span className="text-[#D4541E] text-sm font-semibold">Prochains défis</span>
+            <Calendar className="w-4 h-4 text-[#FFC93E]" />
+            <span className="text-[#FFC93E] text-sm font-semibold">Prochains défis</span>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -67,16 +57,17 @@ export default function GoalsSection() {
             transition={{ duration: 0.6, delay: 0.15, ease: easing.outExpo }}
             className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4"
           >
-            Mes <span className="text-[#D4541E]">objectifs</span>
+            Mes <span className="text-[#FFC93E]">objectifs</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.25, ease: easing.outExpo }}
-            className="text-[#A1A1AA] text-sm md:text-lg max-w-2xl mx-auto px-4"
+            className="text-[#B7B0A3] text-sm md:text-lg max-w-2xl mx-auto px-4"
           >
-            Les défis qui m'attendent. Chaque objectif est une étape vers le dépassement de soi.
+            Deux caps, une même exigence : préparer, avancer, aller au bout.
+            Les grands rendez-vous qui structurent les prochaines saisons.
           </motion.p>
         </motion.div>
 

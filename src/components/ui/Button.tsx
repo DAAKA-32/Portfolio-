@@ -21,13 +21,13 @@ interface ButtonProps extends Omit<HTMLMotionProps<"button">, "ref"> {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#D4541E] text-white hover:bg-[#B84315] hover:shadow-xl hover:shadow-[#D4541E]/30",
+    "bg-[#FFC93E] text-[#17150F] hover:bg-[#FFD666] hover:shadow-xl hover:shadow-[#FFC93E]/40",
   secondary:
-    "bg-white text-[#D4541E] hover:bg-[#FAFAFA] hover:shadow-xl",
+    "bg-[#F5F2EA] text-[#17150F] hover:bg-white hover:shadow-xl",
   outline:
-    "bg-transparent text-white border border-white/20 hover:bg-white/10 hover:border-white/40",
+    "bg-transparent text-white border border-white/20 hover:bg-white/[0.06] hover:border-[#FFC93E]/50",
   ghost:
-    "bg-transparent text-[#A1A1AA] hover:text-white hover:bg-white/5",
+    "bg-transparent text-[#B7B0A3] hover:text-white hover:bg-white/5",
 };
 
 const sizes: Record<ButtonSize, string> = {

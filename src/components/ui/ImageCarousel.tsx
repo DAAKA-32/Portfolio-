@@ -137,7 +137,7 @@ export default function ImageCarousel({
             onClick={() => goToSlide(index)}
             className={`transition-all duration-300 rounded-full ${
               index === currentIndex
-                ? "w-8 h-2 bg-[#D4541E]"
+                ? "w-8 h-2 bg-[#FFC93E]"
                 : "w-2 h-2 bg-white/50 hover:bg-white/80"
             }`}
             aria-label={`Aller à l'image ${index + 1}`}

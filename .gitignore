@@ -39,3 +39,7 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Donnees prospects (ne pas publier)
+sponsors_leads.csv
+*.leads.csv

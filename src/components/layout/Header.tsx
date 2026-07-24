@@ -76,7 +76,7 @@ export default function Header() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50",
         isScrolled && !isMobileMenuOpen
-          ? "bg-[#09090B]/80 backdrop-blur-md py-4"
+          ? "bg-[#16140F]/80 backdrop-blur-md py-4"
           : isMobileMenuOpen
           ? "bg-transparent py-6"
           : "bg-transparent py-6"
@@ -101,8 +101,8 @@ export default function Header() {
                 className={cn(
                   "text-sm font-medium relative py-2 link-underline",
                   isActive(link.href)
-                    ? "text-[#D4541E]"
-                    : "text-[#FAFAFA]/80 hover:text-[#FAFAFA]"
+                    ? "text-[#FFC93E]"
+                    : "text-[#F5F2EA]/80 hover:text-[#F5F2EA]"
                 )}
                 style={{
                   transition: "color 0.2s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -112,7 +112,7 @@ export default function Header() {
                 {isActive(link.href) && (
                   <motion.div
                     layoutId="activeNav"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#D4541E]"
+                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#FFC93E]"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -129,7 +129,7 @@ export default function Header() {
         >
           <Link
             href="/"
-            className="mx-12 text-xl font-display font-bold text-[#FAFAFA] tracking-tight group"
+            className="mx-12 text-xl font-display font-bold text-[#F5F2EA] tracking-tight group"
           >
             <motion.span
               whileHover={{ scale: 1.05 }}
@@ -137,7 +137,7 @@ export default function Header() {
               transition={{ type: "spring", stiffness: 400, damping: 25 }}
               className="inline-block"
             >
-              E.<span className="text-[#D4541E] transition-colors duration-200 group-hover:text-[#E8652F]">NEPVEU</span>
+              E.<span className="text-[#FFC93E] transition-colors duration-200 group-hover:text-[#FFD666]">NEPVEU</span>
             </motion.span>
           </Link>
         </motion.div>
@@ -156,8 +156,8 @@ export default function Header() {
                 className={cn(
                   "text-sm font-medium relative py-2 link-underline",
                   isActive(link.href)
-                    ? "text-[#D4541E]"
-                    : "text-[#FAFAFA]/80 hover:text-[#FAFAFA]"
+                    ? "text-[#FFC93E]"
+                    : "text-[#F5F2EA]/80 hover:text-[#F5F2EA]"
                 )}
                 style={{
                   transition: "color 0.2s cubic-bezier(0.25, 1, 0.5, 1)",
@@ -167,7 +167,7 @@ export default function Header() {
                 {isActive(link.href) && (
                   <motion.div
                     layoutId="activeNavRight"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#D4541E]"
+                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#FFC93E]"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -192,7 +192,7 @@ export default function Header() {
               y: isMobileMenuOpen ? 7 : 0,
             }}
             transition={{ duration: 0.3, ease: easing.outExpo }}
-            className="w-6 h-0.5 bg-[#FAFAFA] rounded-full origin-center"
+            className="w-6 h-0.5 bg-[#F5F2EA] rounded-full origin-center"
           />
           {/* Middle bar */}
           <motion.span
@@ -201,7 +201,7 @@ export default function Header() {
               x: isMobileMenuOpen ? -20 : 0,
             }}
             transition={{ duration: 0.2, ease: easing.outExpo }}
-            className="w-6 h-0.5 bg-[#FAFAFA] rounded-full"
+            className="w-6 h-0.5 bg-[#F5F2EA] rounded-full"
           />
           {/* Bottom bar */}
           <motion.span
@@ -210,7 +210,7 @@ export default function Header() {
               y: isMobileMenuOpen ? -7 : 0,
             }}
             transition={{ duration: 0.3, ease: easing.outExpo }}
-            className="w-6 h-0.5 bg-[#FAFAFA] rounded-full origin-center"
+            className="w-6 h-0.5 bg-[#F5F2EA] rounded-full origin-center"
           />
         </motion.button>
       </nav>
@@ -224,12 +224,12 @@ export default function Header() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3, ease: easing.outExpo }}
-          className="md:hidden fixed inset-0 bg-[#09090B] z-40"
+          className="md:hidden fixed inset-0 bg-[#16140F] z-40"
         >
           {/* Background gradient decoration */}
           <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#D4541E]/10 rounded-full blur-3xl" />
-            <div className="absolute bottom-1/4 -left-32 w-96 h-96 bg-[#D4541E]/5 rounded-full blur-3xl" />
+            <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#FFC93E]/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-1/4 -left-32 w-96 h-96 bg-[#FFC93E]/5 rounded-full blur-3xl" />
           </div>
 
           {/* Menu Content */}
@@ -253,8 +253,8 @@ export default function Header() {
                     className={cn(
                       "text-3xl font-display font-bold tracking-tight transition-colors duration-200",
                       isActive(link.href)
-                        ? "text-[#D4541E]"
-                        : "text-[#FAFAFA] hover:text-[#D4541E]"
+                        ? "text-[#FFC93E]"
+                        : "text-[#F5F2EA] hover:text-[#FFC93E]"
                     )}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
@@ -278,10 +278,10 @@ export default function Header() {
             >
               <Link
                 href="/"
-                className="text-lg font-display font-bold text-[#FAFAFA]/50"
+                className="text-lg font-display font-bold text-[#F5F2EA]/50"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                E.<span className="text-[#D4541E]/50">NEPVEU</span>
+                E.<span className="text-[#FFC93E]/50">NEPVEU</span>
               </Link>
             </motion.div>
           </div>

@@ -33,28 +33,16 @@ type Outing = {
 
 const outings: Outing[] = [
   {
-    date: "2024 — Été",
-    title: "Traversée du Vercors en autonomie",
-    type: "Aventure",
-    location: "Vercors, France",
-    distance: "180 km",
-    elevation: "7 800 m D+",
-    duration: "4 jours",
-    image: "/images/hero-vdr.jpg",
-    description:
-      "Quatre jours en autonomie complète, des hauts plateaux jusqu'à la combe de l'Oursière.",
-  },
-  {
     date: "2024 — Sept.",
-    title: "70 km du Pilat",
+    title: "Le Puy-en-Velay → Firminy",
     type: "Ultra-Trail",
-    location: "Pilat, France",
+    location: "Haute-Loire, France",
     distance: "70 km",
-    elevation: "4 200 m D+",
-    duration: "≈ 11 h",
+    elevation: "3 500 m D+",
+    duration: "−11 °C",
     image: "/images/trail-70km.jpg",
     description:
-      "Un tracé connu, repoussé volontairement vers l'inconfort, pour valider ce qu'on écrit sur l'endurance.",
+      "Mon premier ultra, à travers les paysages volcaniques de Haute-Loire, par −11 °C. Le défi qui a forgé ma détermination.",
   },
   {
     date: "2025 — Juin",
@@ -68,37 +56,22 @@ const outings: Outing[] = [
       "Course glaciaire devenue une vraie leçon de patience et de lecture de créneau.",
   },
   {
-    date: "2024 — Hiver",
-    title: "Boucle ski rando Pilat",
+    date: "Été",
+    title: "Glacier d'Arsine",
+    type: "Alpinisme",
+    location: "Écrins, France",
+    image: "/images/glacier-portrait.jpg",
+    description:
+      "Traversée glaciaire dans le massif des Écrins — progression en cordée et lecture du terrain en haute montagne.",
+  },
+  {
+    date: "Hiver",
+    title: "Ski au Grand Veymont",
     type: "Ski de randonnée",
-    location: "Pilat, France",
-    distance: "18 km",
-    elevation: "1 600 m D+",
+    location: "Vercors, France",
     image: "/images/disciplines/ski-rando/ski-rando-sommet-01.jpg",
     description:
-      "Première vraie journée de l'hiver, neige dense, lumière froide. Une discipline qui régule.",
-  },
-  {
-    date: "2024",
-    title: "Sortie longue Alpes",
-    type: "Randonnée",
-    location: "Alpes du Nord",
-    distance: "32 km",
-    elevation: "2 100 m D+",
-    image: "/images/disciplines/randonnee/randonnee-alpes-03.jpg",
-    description:
-      "Format à mi-chemin entre course et randonnée, pensé pour rouler longtemps sans trop creuser.",
-  },
-  {
-    date: "2024",
-    title: "Sortie vélo route — Pilat",
-    type: "Vélo",
-    location: "Pilat, France",
-    distance: "120 km",
-    elevation: "2 400 m D+",
-    image: "/images/disciplines/velo/velo-route-01.jpg",
-    description:
-      "Boucle hivernale calme. Le vélo me sert de récupération active et de variation.",
+      "Ski dans le Vercors, sur le point culminant du massif. Neige, silence et grands espaces.",
   },
 ];
 

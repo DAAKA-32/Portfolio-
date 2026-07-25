@@ -3,32 +3,20 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { motion } from "framer-motion";
-import { useState, useRef } from "react";
-import emailjs from "@emailjs/browser";
 import Image from "next/image";
 import {
   Mail,
   MapPin,
   Phone,
-  Send,
   Instagram,
   Linkedin,
   Youtube,
   MessageSquare,
   Clock,
   CheckCircle,
-  AlertCircle,
 } from "lucide-react";
 import { easing } from "@/lib/animations";
 
-// Configuration EmailJS - Variables d'environnement
-// Pour configurer : créer un fichier .env.local avec :
-// NEXT_PUBLIC_EMAILJS_SERVICE_ID=ton_service_id
-// NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=ton_template_id
-// NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=ta_public_key
-const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || "";
-const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || "";
-const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || "";
 
 const contactMethods = [
   {
@@ -72,85 +60,7 @@ const socialLinks = [
   { name: "Strava", icon: StravaIcon, href: "https://www.strava.com/athletes/125363692", color: "#FC4C02" },
 ];
 
-const subjectOptions = [
-  { value: "", label: "Sélectionnez un sujet" },
-  { value: "partnership", label: "Proposition de partenariat" },
-  { value: "collaboration", label: "Collaboration ponctuelle" },
-  { value: "media", label: "Demande média / Interview" },
-  { value: "event", label: "Invitation événement" },
-  { value: "other", label: "Autre demande" },
-];
-
 export default function ContactPage() {
-  const formRef = useRef<HTMLFormElement>(null);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    subject: "",
-    message: "",
-  });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("loading");
-
-    // Vérifier que EmailJS est configuré
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      console.error("EmailJS non configuré. Veuillez ajouter les variables d'environnement.");
-      setStatus("error");
-      return;
-    }
-
-    // Trouver le label du sujet sélectionné
-    const subjectLabel = subjectOptions.find(opt => opt.value === formData.subject)?.label || formData.subject;
-
-    // Formater la date/heure actuelle
-    const now = new Date();
-    const time = now.toLocaleDateString("fr-FR", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-
-    // Construire le message complet
-    const fullMessage = `
-Sujet : ${subjectLabel}
-Entreprise : ${formData.company || "Non spécifié"}
-Email : ${formData.email}
-
-${formData.message}
-    `.trim();
-
-    try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          name: formData.name,
-          time: time,
-          message: fullMessage,
-        },
-        EMAILJS_PUBLIC_KEY
-      );
-
-      setStatus("success");
-      setFormData({ name: "", email: "", company: "", subject: "", message: "" });
-    } catch (error) {
-      console.error("Erreur EmailJS:", error);
-      setStatus("error");
-    }
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
   return (
     <main className="min-h-screen bg-[#16140F]">
       <Header />
@@ -269,166 +179,48 @@ ${formData.message}
                 className="mb-6 md:mb-8"
               >
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-3 md:mb-4">
-                  Envoyez-moi un message
+                  Contactez-moi directement
                 </h2>
                 <p className="text-[#B7B0A3] text-sm md:text-base">
-                  Remplissez le formulaire ci-dessous et je vous répondrai dans les plus brefs délais.
+                  Le plus simple : un appel ou un email. Je réponds personnellement, sous 24 h.
                 </p>
               </motion.div>
 
-              <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
-                <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
-                  <div>
-                    <label htmlFor="name" className="block text-white text-xs md:text-sm font-medium mb-2">
-                      Nom complet *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#B7B0A3] focus:outline-none focus:border-[#FFC93E] transition-colors"
-                      placeholder="Votre nom"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-white text-xs md:text-sm font-medium mb-2">
-                      Email *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#B7B0A3] focus:outline-none focus:border-[#FFC93E] transition-colors"
-                      placeholder="votre@email.com"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
-                  <div>
-                    <label htmlFor="company" className="block text-white text-xs md:text-sm font-medium mb-2">
-                      Entreprise / Marque
-                    </label>
-                    <input
-                      type="text"
-                      id="company"
-                      name="company"
-                      value={formData.company}
-                      onChange={handleChange}
-                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#B7B0A3] focus:outline-none focus:border-[#FFC93E] transition-colors"
-                      placeholder="Nom de votre entreprise"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="subject" className="block text-white text-xs md:text-sm font-medium mb-2">
-                      Sujet *
-                    </label>
-                    <select
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                      className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base focus:outline-none focus:border-[#FFC93E] transition-colors appearance-none cursor-pointer"
-                    >
-                      {subjectOptions.map((option) => (
-                        <option
-                          key={option.value}
-                          value={option.value}
-                          className="bg-[#16140F] text-white"
-                        >
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-white text-xs md:text-sm font-medium mb-2">
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={5}
-                    className="w-full px-3 py-2.5 md:px-4 md:py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm md:text-base placeholder:text-[#B7B0A3] focus:outline-none focus:border-[#FFC93E] transition-colors resize-none"
-                    placeholder="Décrivez votre projet ou votre demande..."
-                  />
-                </div>
-
-                <motion.button
-                  type="submit"
-                  disabled={status === "loading"}
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  className="w-full btn-primary text-sm md:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+              <div className="space-y-3 md:space-y-4">
+                <a
+                  href="tel:+33754362634"
+                  className="flex items-center gap-4 p-4 md:p-5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFC93E]/40 hover:bg-white/[0.07] transition-colors group"
                 >
-                  {status === "loading" ? (
-                    <span className="flex items-center justify-center gap-2">
-                      <svg className="animate-spin h-4 w-4 md:h-5 md:w-5" viewBox="0 0 24 24">
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                          fill="none"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        />
-                      </svg>
-                      Envoi en cours...
-                    </span>
-                  ) : (
-                    <span className="flex items-center justify-center gap-2">
-                      <Send size={16} className="md:w-[18px] md:h-[18px]" />
-                      Envoyer le message
-                    </span>
-                  )}
-                </motion.button>
-
-                {/* Status messages */}
-                {status === "success" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-2 md:gap-3 p-3 md:p-4 rounded-xl bg-[#22C55E]/10 border border-[#22C55E]/30"
-                  >
-                    <CheckCircle className="w-4 h-4 md:w-5 md:h-5 text-[#22C55E]" />
-                    <p className="text-[#22C55E] text-sm md:text-base">
-                      Message envoyé avec succès ! Je vous répondrai rapidement.
+                  <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-[#FFC93E]/10 flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-5 h-5 md:w-6 md:h-6 text-[#FFC93E]" />
+                  </div>
+                  <div>
+                    <p className="text-[#B7B0A3] text-xs md:text-sm">Téléphone</p>
+                    <p className="text-white font-semibold text-base md:text-lg group-hover:text-[#FFC93E] transition-colors">
+                      07 54 36 26 34
                     </p>
-                  </motion.div>
-                )}
+                  </div>
+                </a>
 
-                {status === "error" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-2 md:gap-3 p-3 md:p-4 rounded-xl bg-red-500/10 border border-red-500/30"
-                  >
-                    <AlertCircle className="w-4 h-4 md:w-5 md:h-5 text-red-500" />
-                    <p className="text-red-500 text-sm md:text-base">
-                      Une erreur est survenue. Veuillez réessayer.
+                <a
+                  href="mailto:emilien.nepveu@gmail.com"
+                  className="flex items-center gap-4 p-4 md:p-5 rounded-xl bg-white/5 border border-white/10 hover:border-[#FFC93E]/40 hover:bg-white/[0.07] transition-colors group"
+                >
+                  <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-[#FFC93E]/10 flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-5 h-5 md:w-6 md:h-6 text-[#FFC93E]" />
+                  </div>
+                  <div>
+                    <p className="text-[#B7B0A3] text-xs md:text-sm">Email</p>
+                    <p className="text-white font-semibold text-base md:text-lg group-hover:text-[#FFC93E] transition-colors break-all">
+                      emilien.nepveu@gmail.com
                     </p>
-                  </motion.div>
-                )}
-              </form>
+                  </div>
+                </a>
+
+                <p className="text-[#8F8A80] text-xs md:text-sm pt-1">
+                  Un simple retour par mail ou un appel suffit — pas de formulaire à remplir.
+                </p>
+              </div>
             </motion.div>
 
             {/* Side Content */}

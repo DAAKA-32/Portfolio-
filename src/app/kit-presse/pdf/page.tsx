@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
-import { Instagram, Linkedin, Youtube, Mail, MapPin, Clock, Globe } from "lucide-react";
+import { Instagram, Youtube, Mail, MapPin, Clock, Globe } from "lucide-react";
 
 const StravaIcon = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -435,8 +435,7 @@ export default function KitPressePDF() {
               <span className="flex items-center gap-1.5 text-[10px]"><TikTokIcon size={11} /> @m1001__</span>
               <span className="flex items-center gap-1.5 text-[10px]"><Youtube size={11} className="text-[#FF0000]" /> @E_milien</span>
               <span className="flex items-center gap-1.5 text-[10px]"><Instagram size={11} className="text-[#E4405F]" /> @emilien_n_</span>
-              <span className="flex items-center gap-1.5 text-[10px]"><StravaIcon size={11} /> E. Nepveu</span>
-              <span className="flex items-center gap-1.5 text-[10px]"><Linkedin size={11} className="text-[#0A66C2]" /> E. Nepveu</span>
+              <span className="flex items-center gap-1.5 text-[10px]"><StravaIcon size={11} /> Emilien Nepveu</span>
             </div>
           </div>
         </Section>

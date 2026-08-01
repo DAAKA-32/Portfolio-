@@ -2,17 +2,8 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
-import { Mountain, Route, Timer, Trophy } from "lucide-react";
+import { Mountain, Route, Timer } from "lucide-react";
 import { easing } from "@/lib/animations";
-
-interface StravaStats {
-  all_run_totals: {
-    count: number;
-    distance: number;
-    elevation_gain: number;
-    moving_time: number;
-  };
-}
 
 interface StatItem {
   value: number;
@@ -47,76 +38,21 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
   }, [isInView, value]);
 
   return (
-    <span ref={ref} className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white">
-      {count.toLocaleString()}
-      <span className="text-[#FFC93E]">{suffix}</span>
+    <span ref={ref} className="font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white whitespace-nowrap">
+      {count.toLocaleString("fr-FR")}
+      <span className="text-[#FFC93E]"> {suffix}</span>
     </span>
   );
 }
 
-// Stats par défaut au cas où l'API ne répond pas
-const defaultStats: StatItem[] = [
-  { value: 1304, suffix: "km", label: "Distance totale", subtext: "De trails et courses", icon: Route },
-  { value: 32231, suffix: "m", label: "Dénivelé positif", subtext: "Cumulé sur tous les trails", icon: Mountain },
-  { value: 95, suffix: "", label: "Courses", subtext: "Enregistrées sur Strava", icon: Trophy },
-  { value: 543, suffix: "h", label: "Temps d'effort", subtext: "Investies dans le trail", icon: Timer },
+// Cumul Strava — trail, rando et vélo (mis à jour manuellement)
+const stats: StatItem[] = [
+  { value: 5049, suffix: "km", label: "Distance cumulée", subtext: "Trail, rando & vélo", icon: Route },
+  { value: 110946, suffix: "m", label: "Dénivelé positif", subtext: "Cumulé sur toutes les sorties", icon: Mountain },
+  { value: 523, suffix: "h", label: "Temps d'effort", subtext: "Passées sur le terrain", icon: Timer },
 ];
 
 export default function StatsSection() {
-  const [stats, setStats] = useState<StatItem[]>(defaultStats);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchStravaStats() {
-      try {
-        const response = await fetch("/api/strava");
-        if (response.ok) {
-          const data = await response.json();
-          if (data.stats?.all_run_totals) {
-            const stravaStats = data.stats.all_run_totals;
-            setStats([
-              {
-                value: Math.round(stravaStats.distance / 1000),
-                suffix: "km",
-                label: "Distance totale",
-                subtext: "De trails et courses",
-                icon: Route,
-              },
-              {
-                value: Math.round(stravaStats.elevation_gain),
-                suffix: "m",
-                label: "Dénivelé positif",
-                subtext: "Cumulé sur tous les trails",
-                icon: Mountain,
-              },
-              {
-                value: stravaStats.count,
-                suffix: "",
-                label: "Courses",
-                subtext: "Enregistrées sur Strava",
-                icon: Trophy,
-              },
-              {
-                value: Math.round(stravaStats.moving_time / 3600),
-                suffix: "h",
-                label: "Temps d'effort",
-                subtext: "Investies dans le trail",
-                icon: Timer,
-              },
-            ]);
-          }
-        }
-      } catch (error) {
-        console.error("Erreur lors du chargement des stats Strava:", error);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchStravaStats();
-  }, []);
-
-  // Container variants pour le stagger effect
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -129,19 +65,12 @@ export default function StatsSection() {
   };
 
   const itemVariants = {
-    hidden: {
-      opacity: 0,
-      y: 40,
-      scale: 0.95,
-    },
+    hidden: { opacity: 0, y: 40, scale: 0.95 },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: easing.outExpo,
-      },
+      transition: { duration: 0.6, ease: easing.outExpo },
     },
   };
 
@@ -165,7 +94,7 @@ export default function StatsSection() {
       </motion.div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
-        {/* Header avec animation fluide */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -183,15 +112,9 @@ export default function StatsSection() {
             <span className="text-[#FFC93E] text-sm font-semibold tracking-[0.2em] uppercase">
               Performances
             </span>
-            <motion.span
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.3 }}
-              className="px-2 py-0.5 rounded-full bg-[#FC4C02]/10 text-[#FC4C02] text-xs font-medium"
-            >
-              Live Strava
-            </motion.span>
+            <span className="px-2 py-0.5 rounded-full bg-[#FC4C02]/10 text-[#FC4C02] text-xs font-medium">
+              Cumul Strava
+            </span>
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -219,7 +142,7 @@ export default function StatsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-8"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-8 max-w-4xl mx-auto"
         >
           {stats.map((stat, index) => (
             <motion.div
@@ -228,7 +151,7 @@ export default function StatsSection() {
               whileHover={{
                 y: -8,
                 scale: 1.02,
-                transition: { duration: 0.3, ease: easing.outExpo }
+                transition: { duration: 0.3, ease: easing.outExpo },
               }}
               className="relative group"
             >
@@ -242,7 +165,7 @@ export default function StatsSection() {
                     delay: 0.3 + index * 0.1,
                     type: "spring",
                     stiffness: 200,
-                    damping: 15
+                    damping: 15,
                   }}
                   className="mb-4 flex justify-center"
                 >
@@ -251,7 +174,7 @@ export default function StatsSection() {
                   </div>
                 </motion.div>
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                <p className="text-white font-semibold mt-2 md:mt-3 text-sm md:text-lg">{stat.label}</p>
+                <p className="text-white font-semibold mt-2 md:mt-3 text-base md:text-lg">{stat.label}</p>
                 <p className="text-[#B7B0A3] text-xs md:text-sm mt-1 hidden sm:block">{stat.subtext}</p>
               </div>
             </motion.div>

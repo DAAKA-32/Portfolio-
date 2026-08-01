@@ -287,21 +287,20 @@ export default function KitPressePDF() {
               </div>
             ))}
           </div>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-3 gap-2">
             {[
-              ["1 304 km", "Distance cumulée"],
-              ["32 231 m", "Dénivelé positif"],
-              ["95", "Sorties enregistrées"],
-              ["543 h", "Temps d'effort"],
+              ["5 049 km", "Distance cumulée"],
+              ["110 946 m", "Dénivelé positif"],
+              ["523 h", "Temps d'effort"],
             ].map(([v, k]) => (
-              <div key={k} className="bg-[#F7F5F0] border border-[#E5E0D6] rounded-md py-2 text-center">
-                <p className="font-display text-[19px] leading-none">{v}</p>
+              <div key={k} className="bg-[#F7F5F0] border border-[#E5E0D6] rounded-md py-2.5 text-center">
+                <p className="font-display text-[20px] leading-none">{v}</p>
                 <p className="text-[9px] text-[#8F8A80] mt-1">{k}</p>
               </div>
             ))}
           </div>
           <p className="font-display text-[8px] tracking-[0.14em] uppercase text-[#8F8A80] mt-1.5">
-            Cumul enregistré sur Strava
+            Cumul Strava — trail, rando &amp; vélo
           </p>
         </Section>
 

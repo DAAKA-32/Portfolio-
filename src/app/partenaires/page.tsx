@@ -21,13 +21,13 @@ import { easing } from "@/lib/animations";
 const stats = [
   {
     icon: Heart,
-    value: "170K",
+    value: "466,4K",
     label: "J'aime cumulés sur TikTok — une audience déjà conquise",
   },
   {
     icon: Eye,
-    value: "1M+",
-    label: "Vues générées sur du contenu outdoor",
+    value: "2 M+",
+    label: "Vues sur les 3 dernières semaines",
   },
   {
     icon: TrendingUp,

@@ -31,7 +31,7 @@ export const socials: SocialLink[] = [
     href: "https://www.tiktok.com/@m1001__",
     color: "#FF0050",
     preview: {
-      title: "466,4K j'aime · 2 M+ de vues (3 sem.)",
+      title: "500K j'aime · 2 M+ de vues (3 sem.)",
       description: "Le trail et l'ultra en format court — une audience déjà conquise et fidèle.",
     },
   },

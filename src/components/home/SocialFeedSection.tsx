@@ -58,7 +58,7 @@ export default function SocialFeedSection() {
           className="grid grid-cols-3 gap-3 md:gap-5 max-w-3xl mx-auto mb-12 md:mb-16"
         >
           {[
-            { value: "466,4K", label: "J'aime cumulés sur TikTok" },
+            { value: "500K", label: "J'aime cumulés sur TikTok" },
             { value: "2 M+", label: "Vues (3 dernières semaines)" },
             { value: "↗", label: "YouTube en pleine expansion" },
           ].map((m) => (

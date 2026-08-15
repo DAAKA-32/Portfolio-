@@ -21,7 +21,7 @@ import { easing } from "@/lib/animations";
 const stats = [
   {
     icon: Heart,
-    value: "466,4K",
+    value: "500K",
     label: "J'aime cumulés sur TikTok — une audience déjà conquise",
   },
   {

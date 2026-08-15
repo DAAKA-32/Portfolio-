@@ -29,7 +29,7 @@ const fiche = [
 const disciplines = ["Trail", "Ultra-Trail", "Alpinisme", "Ski de randonnée", "Freeride"];
 
 const audience = [
-  { chiffre: "466 400", label: "j'aime cumulés", src: "TikTok @m1001__" },
+  { chiffre: "500 000", label: "j'aime cumulés", src: "TikTok @m1001__" },
   { chiffre: "2 M+", label: "vues · 3 dernières sem.", src: "TikTok @m1001__" },
   { chiffre: "↗", label: "en pleine expansion", src: "YouTube @E_milien" },
 ];
@@ -278,7 +278,7 @@ export default function KitPressePDF() {
           <div className="grid grid-cols-3 gap-2 mb-2.5">
             {[
               ["Jeune, déjà aguerri", "18 ans et déjà rompu aux conditions extrêmes : −11 °C sur mon premier ultra, 4 015 m en cordée."],
-              ["Une audience déjà là", "466 400 j'aime et plus de 2 millions de vues sur les 3 dernières semaines : la visibilité existe avant le partenariat."],
+              ["Une audience déjà là", "500 000 j'aime et plus de 2 millions de vues sur les 3 dernières semaines : la visibilité existe avant le partenariat."],
               ["Place de fondateur", "Aucun partenaire titre à ce jour. La première marque construit toute l'histoire avec moi."],
             ].map(([t, d]) => (
               <div key={t} className="border-l-2 border-[#FFC93E] pl-2.5">
